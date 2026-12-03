@@ -1,6 +1,37 @@
 (() => {
     'use strict';
 
+    // 全站搜索面板（未配置独立搜索页时）：click 切换，桌面/移动端统一
+    const searchRoot = document.querySelector('[data-remi-search]');
+    if (searchRoot) {
+        const toggle = searchRoot.querySelector('.site-search-toggle');
+        const panel = searchRoot.querySelector('.site-search-panel');
+        const input = panel.querySelector('input[type="search"]');
+        const isOpen = () => searchRoot.classList.contains('is-open');
+        const setOpen = (open, restoreFocus) => {
+            if (isOpen() === open) return;
+            searchRoot.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? '关闭搜索' : '打开搜索');
+            if (open) {
+                input.focus({ preventScroll: true });
+            } else if (restoreFocus) {
+                toggle.focus();
+            }
+        };
+        toggle.addEventListener('click', () => setOpen(!isOpen(), true));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isOpen()) setOpen(false, true);
+        });
+        document.addEventListener('pointerdown', (event) => {
+            if (isOpen() && !searchRoot.contains(event.target)) setOpen(false, false);
+        });
+        // 键盘 Tab 移出搜索组件时收起，避免焦点留在不可见面板
+        document.addEventListener('focusin', (event) => {
+            if (isOpen() && !searchRoot.contains(event.target)) setOpen(false, false);
+        });
+    }
+
     if (window.hljs) {
         document.querySelectorAll('.post-content pre code').forEach((block) => {
             if (!block.dataset.highlighted) window.hljs.highlightElement(block);

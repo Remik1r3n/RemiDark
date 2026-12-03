@@ -46,18 +46,22 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
                 ?>
                 <a href="<?php echo remiEscape($url); ?>"<?php if ($this->is('page', $pages->slug)): ?> aria-current="page"<?php endif; ?><?php if ($isSearchLink): ?> class="site-search-link" aria-label="<?php echo remiEscape($pages->title); ?>"<?php endif; ?>><?php if ($isSearchLink): ?><i class="icon-search" aria-hidden="true"></i><?php else: echo remiEscape($pages->title); endif; ?></a>
             <?php endwhile; ?>
-            <?php if (!$hasSearchLink && $search !== ''): ?>
-            <a href="<?php echo remiEscape($search); ?>" class="site-search-link" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></a>
-            <?php elseif (!$hasSearchLink): ?>
-            <div class="navbar-search" tabindex="0" role="search" aria-label="搜索">
+        </nav>
+        <?php if (!$hasSearchLink && $search !== ''): ?>
+        <a href="<?php echo remiEscape($search); ?>" class="site-search-link" aria-label="搜索"><i class="icon-search" aria-hidden="true"></i></a>
+        <?php elseif (!$hasSearchLink): ?>
+        <div class="site-search" data-remi-search>
+            <button type="button" class="site-search-toggle" aria-label="打开搜索" aria-expanded="false" aria-controls="site-search-panel">
                 <i class="icon-search" aria-hidden="true"></i>
-                <form method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>">
-                    <span class="search-box clearfix">
-                        <input type="search" name="s" placeholder="搜索…" maxlength="30" autocomplete="off" required aria-label="输入关键词搜索">
-                    </span>
+            </button>
+            <div class="site-search-panel" id="site-search-panel">
+                <form class="site-search-form" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search">
+                    <label class="sr-only" for="site-search-input">搜索关键词</label>
+                    <input type="search" id="site-search-input" name="s" placeholder="输入关键词搜索…" maxlength="50" autocomplete="off" required>
+                    <button type="submit">搜索</button>
                 </form>
             </div>
-            <?php endif; ?>
-        </nav>
+        </div>
+        <?php endif; ?>
     </div>
 </header>

@@ -720,74 +720,139 @@ textarea:-ms-input-placeholder {
     border-bottom: 1px solid #222;
 }
 
-.navbar-search {
-    line-height: 70px;
-    position: relative;
-    display: inline-block;
-    width: 20px;
-    padding: 0 40px 0 0;
-    cursor: pointer
-}
-
-.navbar-search:hover>form,
-.navbar-search:active>form,
-.navbar-search:focus>form {
-    overflow: inherit;
-    clip: inherit;
-    -webkit-transition: opacity 500ms ease-in-out;
-    transition: opacity 500ms ease-in-out;
-    opacity: 1
-}
-
-.navbar-search:hover>.icon-search,
-.navbar-search:active>.icon-search,
-.navbar-search:focus>.icon-search {
-    color: #066eac
-}
-
-.navbar-search form {
-    line-height: 30px;
+/* 全站搜索：click 切换面板（桌面/移动端统一），无 hover 依赖 */
+.sr-only {
     position: absolute;
-    top: 50%;
-    right: 0;
-    display: block;
-    overflow: hidden;
-    clip: rect(1px, 1px, 1px, 1px);
-    width: auto;
-    max-width: 60%;
-    height: 30px;
-    margin-top: -15px;
-    padding-right: 10px;
-    opacity: 0
-}
-
-.navbar-search form .search-box {
-    line-height: 30px;
-    position: relative;
-    top: -1px;
-    display: inline-block;
-    width: 400px;
-    max-width: 100%;
-    height: 30px;
+    width: 1px;
+    height: 1px;
     padding: 0;
-    border: none;
-    border-radius: 3px
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-.navbar-search form .search-box input {
-    font-size: 14px;
-    line-height: 30px;
+.site-search {
+    position: relative;
+    flex: none;
+}
+
+.site-search-toggle,
+.site-search-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+    color: #ddd;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.site-search-toggle:hover,
+.site-search-link:hover,
+.site-search.is-open .site-search-toggle {
+    color: #77beff;
+}
+
+.site-search-toggle:focus-visible,
+.site-search-link:focus-visible {
+    outline: 2px solid #77beff;
+    outline-offset: 2px;
+}
+
+.site-search-toggle .icon-search,
+.site-search-link .icon-search {
+    margin: 0;
+    color: inherit;
+}
+
+.site-search-panel {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 20;
+    width: min(360px, calc(100vw - 2rem));
+    padding: 12px;
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .6);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+
+.site-search.is-open .site-search-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+/* 搜索表单：Header 面板与独立搜索页共用 */
+.site-search-form {
+    display: flex;
+    gap: 8px;
     width: 100%;
-    height: 30px;
-    padding: 0 40px 0 18px;
-    color: #c0c0c0;
-    border: 1px solid #066eac;
-    border-radius: 20px;
-    outline: 0;
-    background-color: #000;
+}
+
+.site-search-form input[type="search"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+    color: #e0e0e0;
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 8px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.site-search-form input[type="search"]:focus {
+    border-color: #066eac;
+}
+
+.site-search-form input[type="search"]::placeholder {
+    color: #777;
+}
+
+.site-search-form input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+}
+
+.site-search-form button[type="submit"] {
+    flex: none;
+    height: 44px;
+    padding: 0 18px;
+    font-size: 13px;
+    color: #fff;
+    background: #066eac;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .2s;
+}
+
+.site-search-form button[type="submit"]:hover {
+    background: #0879bd;
+}
+
+.site-search-form button[type="submit"]:focus-visible,
+.site-search-form input[type="search"]:focus-visible {
+    outline: 2px solid #77beff;
+    outline-offset: 2px;
 }
 
 .main-content {
@@ -1556,82 +1621,47 @@ textarea:-ms-input-placeholder {
 
 /* 搜索独立页 */
 .search-page {
-    max-width: 640px;
+    max-width: 680px;
     margin: 0 auto;
     padding: 40px 20px;
     text-align: center;
 }
 
-.search-page .search-form {
-    margin: 0 auto 30px;
+.search-page .site-search-form {
+    max-width: 520px;
+    margin: 0 auto 36px;
 }
 
-.search-page .search-box {
-    position: relative;
-    display: inline-block;
-    width: 100%;
-    height: 44px;
-    padding: 0;
-    border: none;
-}
-
-.search-page .search-box .input {
-    font-size: 15px;
-    line-height: 44px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 44px;
-    padding: 0 48px 0 20px;
-    color: #c0c0c0;
-    border: 1px solid #333;
-    border-radius: 22px;
-    outline: 0;
-    background-color: #000;
-    transition: border-color .3s;
-}
-
-.search-page .search-box .input:focus {
-    border-color: #066eac;
-}
-
-.search-page .search-box .spsubmit {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 44px;
-    height: 44px;
-    line-height: 44px;
-    border: none;
-    outline: 0;
-    background-color: transparent;
-    color: #777;
-    cursor: pointer;
-}
-
-.search-page .search-box .spsubmit:hover {
-    color: #066eac;
+.search-page .site-search-form input[type="search"],
+.search-page .site-search-form button[type="submit"] {
+    height: 48px;
 }
 
 .search-page .search-tags {
     margin: 0;
-    padding: 0;
 }
 
 .search-page .search-tags-title {
     font-size: 14px;
     font-weight: normal;
     color: #777;
-    margin: 0 0 16px;
+    margin: 0 0 18px;
+}
+
+.search-page .search-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
 .search-page .search-tag {
     font-size: 13px;
-    display: inline-block;
-    margin: 6px 8px 0 0;
-    padding: 4px 14px;
-    transition-duration: 300ms;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    transition: border-color .2s, color .2s;
     border-radius: 16px;
     border: 1px solid #2a2a2a;
     color: #aaa;
@@ -1645,8 +1675,10 @@ textarea:-ms-input-placeholder {
 
 .search-page .search-tag-count {
     font-size: 11px;
-    margin-left: 6px;
-    color: #555;
+    color: #666;
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 1px 6px;
 }
 
 .search-page .search-tag:hover .search-tag-count {
@@ -2508,13 +2540,12 @@ textarea:-ms-input-placeholder {
         display: none
     }
 
-    .navbar-search {
-        padding: 0 35px 0 0
-    }
-
-    .navbar-search form {
-        width: 180px;
-        margin-right: 55px
+    .site-search-panel {
+        position: fixed;
+        top: 70px;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
     }
 
     .navbar-mobile-menu {
@@ -2586,10 +2617,6 @@ textarea:-ms-input-placeholder {
 }
 
 @media(max-width:580px) {
-    .navbar-search form {
-        width: 150px
-    }
-
     .index-page {
         padding: 70px 0 0
     }
@@ -2808,8 +2835,6 @@ html { scroll-padding-top: 80px; }
 }
 .site-menu a:hover, .site-menu a[aria-current] { color: #77beff; text-decoration: underline; }
 .site-menu a:focus-visible { outline-offset: -2px; }
-.site-search-link { display: flex; align-items: center; min-height: 42px; }
-.site-search-link .icon-search { color: inherit; margin: 0; }
 .post-list-item-container img.item-thumb,
 .post-onelist-item-container img.onelist-item-thumb {
     display: block;
