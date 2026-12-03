@@ -22,14 +22,6 @@ $socialLinks = [
     </div>
     <div class="footer-meta">
         <div class="footer-container clearfix">
-            <?php if (remiWebUrl($this->options->searchPage, true) === ''): ?>
-            <form id="footer-search" class="search-page" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search" tabindex="-1">
-                <span class="search-box clearfix">
-                    <input type="search" name="s" class="input" aria-label="Search..." placeholder="Search..." maxlength="30" autocomplete="off" required>
-                    <button type="submit" class="spsubmit" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></button>
-                </span>
-            </form>
-            <?php endif; ?>
             <div class="meta-item meta-copyright">
                 <div class="meta-copyright-info">
                     <a href="<?php echo remiEscape($this->options->siteUrl); ?>" class="info-logo"><?php echo remiEscape($this->options->title); ?></a>

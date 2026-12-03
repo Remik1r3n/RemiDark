@@ -1553,78 +1553,108 @@ textarea:-ms-input-placeholder {
     color: #fff
 }
 
+/* 搜索独立页 */
+.search-page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.search-page .search-form {
+    margin: 0 auto 30px;
+}
+
 .search-page .search-box {
-    line-height: 40px;
     position: relative;
-    top: -1px;
     display: inline-block;
     width: 100%;
-    height: 40px;
+    height: 44px;
     padding: 0;
     border: none;
-    border-radius: 3px
 }
 
 .search-page .search-box .input {
-    font-size: 14px;
-    line-height: 40px;
+    font-size: 15px;
+    line-height: 44px;
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 40px;
-    padding: 0 40px 0 18px;
+    height: 44px;
+    padding: 0 48px 0 20px;
     color: #c0c0c0;
     border: 1px solid #333;
-    border-radius: 20px;
+    border-radius: 22px;
     outline: 0;
     background-color: #000;
+    transition: border-color .3s;
+}
+
+.search-page .search-box .input:focus {
+    border-color: #066eac;
 }
 
 .search-page .search-box .spsubmit {
-    line-height: 42px;
-    float: right;
-    margin-right: 15px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    border: none;
     outline: 0;
-    background-color: transparent
+    background-color: transparent;
+    color: #777;
+    cursor: pointer;
+}
+
+.search-page .search-box .spsubmit:hover {
+    color: #066eac;
 }
 
 .search-page .search-tags {
     margin: 0;
-    padding: 15px 0;
-    text-align: center
+    padding: 0;
 }
 
-.search-page .search-tags p {
-    margin: 20px 0 0;
-    color: #999;
+.search-page .search-tags-title {
+    font-size: 14px;
+    font-weight: normal;
+    color: #777;
+    margin: 0 0 16px;
 }
 
-.search-page .search-tags a {
+.search-page .search-tag {
     font-size: 13px;
     display: inline-block;
-    margin: 10px 8px 0 0;
-    padding: 2px 15px;
-    -webkit-transition-duration: 400ms;
-    transition-duration: 400ms;
-    letter-spacing: 0;
-    border-radius: 15px;
-    border: 1px solid #333;
-    color: #bbb;
-    background-color: #111;
+    margin: 6px 8px 0 0;
+    padding: 4px 14px;
+    transition-duration: 300ms;
+    border-radius: 16px;
+    border: 1px solid #2a2a2a;
+    color: #aaa;
+    background-color: #0a0a0a;
 }
 
-.search-page .search-tags a:hover {
+.search-page .search-tag:hover {
     border-color: #066eac;
     color: #066eac;
 }
 
-.search-page .search-tags-hr {
-    display: block;
-    width: 55px;
-    height: 2px;
-    margin: 20px auto 10px;
-    background-color: #222;
+.search-page .search-tag-count {
+    font-size: 11px;
+    margin-left: 6px;
+    color: #555;
+}
+
+.search-page .search-tag:hover .search-tag-count {
+    color: #066eac;
+}
+
+.search-page .search-empty {
+    margin: 30px 0 0;
+    color: #777;
 }
 
 .directory-content {
@@ -2455,12 +2485,8 @@ textarea:-ms-input-placeholder {
         padding: 90px 25px 0
     }
 
-    .search-page .search-tags {
-        padding: 0 0 15px
-    }
-
-    .search-page .search-tags p {
-        margin: 0
+    .search-page {
+        padding: 20px 15px
     }
 
     .related-post-lists {
@@ -2783,9 +2809,6 @@ html { scroll-padding-top: 80px; }
 .site-menu a:focus-visible { outline-offset: -2px; }
 .site-search-link { display: flex; align-items: center; min-height: 42px; }
 .site-search-link .icon-search { color: inherit; margin: 0; }
-#footer-search { clear: both; max-width: 25rem; margin: 0 auto 1rem; }
-#footer-search:not(:target) { display: none; }
-#footer-search .input:focus-visible, #footer-search button:focus-visible { outline: 2px solid #77beff; }
 .post-list-item-container img.item-thumb,
 .post-onelist-item-container img.onelist-item-thumb {
     display: block;

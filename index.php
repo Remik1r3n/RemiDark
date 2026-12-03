@@ -42,7 +42,7 @@ $three = $this->options->postListSwitch === 'threeList';
                     <div class="item-meta"><time datetime="<?php $this->date('c'); ?>"> <?php $this->date('Y/m/d'); ?></time>, Categories: <?php $this->category(','); ?></div>
                     <div class="item-meta-hr <?php echo $color; ?>"></div>
                     <div class="item-content"><p><?php $this->excerpt(150, '...'); ?></p></div>
-                    <a href="<?php echo remiEscape($this->permalink); ?>"> Read → </a>
+                    <div class="item-readmore"><a href="<?php echo remiEscape($this->permalink); ?>"> Read → </a></div>
                 </div>
             </div>
         </article>

@@ -13,21 +13,21 @@ $this->need('header.php');
         <?php if (!$this->hidden): ?>
         <form class="search-form" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search">
             <span class="search-box clearfix">
-                <input type="search" id="page-search-input" class="input" name="s" required placeholder="Search..." maxlength="30" autocomplete="off">
-                <button type="submit" class="spsubmit" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></button>
+                <input type="search" id="page-search-input" class="input" name="s" required placeholder="输入关键词搜索…" maxlength="30" autocomplete="off" autofocus>
+                <button type="submit" class="spsubmit" aria-label="搜索"><i class="icon-search" aria-hidden="true"></i></button>
             </span>
         </form>
         <?php $this->widget('Widget_Metas_Tag_Cloud@remiSearch', 'sort=count&ignoreZeroCount=1&desc=1&limit=50')->to($tags); ?>
-        <div class="search-tags">
-        <?php parseContent($this); ?>
         <?php if($tags->have()): ?>
+        <div class="search-tags">
+            <h3 class="search-tags-title">热门标签</h3>
             <?php while ($tags->next()): ?>
-            <a href="<?php echo remiEscape($tags->permalink); ?>" class="bg-white"># <?php echo remiEscape($tags->name); ?>(<?php echo (int) $tags->count; ?>)</a>
+            <a href="<?php echo remiEscape($tags->permalink); ?>" class="search-tag"><?php echo remiEscape($tags->name); ?><span class="search-tag-count"><?php echo (int) $tags->count; ?></span></a>
             <?php endwhile; ?>
-        <?php else: ?>
-            <p>此处空无一物！<br>Nothing here!</p>
-        <?php endif; ?>
         </div>
+        <?php else: ?>
+        <p class="search-empty">此处空无一物！<br>Nothing here!</p>
+        <?php endif; ?>
         <?php else: ?>
         <div class="post-content"><?php parseContent($this); ?></div>
         <?php endif; ?>

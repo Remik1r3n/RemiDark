@@ -46,8 +46,8 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
                 ?>
                 <a href="<?php echo remiEscape($url); ?>"<?php if ($this->is('page', $pages->slug)): ?> aria-current="page"<?php endif; ?><?php if ($isSearchLink): ?> class="site-search-link" aria-label="<?php echo remiEscape($pages->title); ?>"<?php endif; ?>><?php if ($isSearchLink): ?><i class="icon-search" aria-hidden="true"></i><?php else: echo remiEscape($pages->title); endif; ?></a>
             <?php endwhile; ?>
-            <?php if (!$hasSearchLink): ?>
-            <a href="<?php echo remiEscape($search !== '' ? $search : '#footer-search'); ?>" class="site-search-link" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></a>
+            <?php if (!$hasSearchLink && $search !== ''): ?>
+            <a href="<?php echo remiEscape($search); ?>" class="site-search-link" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></a>
             <?php endif; ?>
         </nav>
     </div>
