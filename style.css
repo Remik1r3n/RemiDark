@@ -2074,7 +2074,6 @@ textarea:-ms-input-placeholder {
 .comment-form .comment-turnstile-status:empty {
     display: none;
 }
-.comment-form .comment-turnstile-status[data-kind="ok"] { color: #3a9d6a; }
 .comment-form .comment-turnstile-status[data-kind="expired"] { color: #b8860b; }
 .comment-form .comment-turnstile-status[data-kind="error"] { color: #c75050; }
 

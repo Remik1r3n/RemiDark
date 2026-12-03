@@ -64,14 +64,15 @@
                 if (widgetId !== undefined) window.turnstile.remove(widgetId);
                 // 重渲染（回复移动表单 / bfcache 恢复）时重置 UI，避免旧状态
                 // （"已通过"文字 + enabled 按钮）与新 widget 的验证中态错位
-                setStatus('', '');
+                setStatus('验证码加载中…', '');
                 toggleSubmit(false);
                 widgetId = window.turnstile.render(captcha, {
                     sitekey: captcha.dataset.sitekey,
                     action: 'comment',
                     theme: 'dark',
                     callback: () => {
-                        setStatus('已通过验证', 'ok');
+                        // 验证通过：widget 自身已显示绿色勾，不需要多余文字
+                        setStatus('', '');
                         toggleSubmit(true);
                     },
                     'expired-callback': () => {
@@ -99,7 +100,7 @@
         window.addEventListener('pageshow', (event) => {
             if (event.persisted && widgetId !== undefined && window.turnstile) {
                 // reset 前先重置 UI，避免短暂残留旧的"已通过"状态
-                setStatus('', '');
+                setStatus('验证码加载中…', '');
                 toggleSubmit(false);
                 window.turnstile.reset(widgetId);
             }
