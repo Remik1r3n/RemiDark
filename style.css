@@ -2212,11 +2212,10 @@ textarea:-ms-input-placeholder {
 
 .footer-meta .meta-copyright .info-logo {
     display: block;
-    font-size: 14px;
-    margin: 0 0 10px;
+    font-size: 18px;
     padding: 0 0 10px;
     text-decoration: none;
-    color: #bbb;
+    color: #c0c0c0;
 }
 
 .footer-meta .meta-copyright .info-text p {
@@ -2230,9 +2229,11 @@ textarea:-ms-input-placeholder {
     color: #767676
 }
 
-/* 页脚列表去除全局 ul 的 30px 左缩进，使其与 .meta-title 标题左对齐 */
+/* 页脚列表去除全局 ul,ol { padding-left:30px; margin:20px 0 } 带来的缩进
+   与额外上下空白，使其与 .meta-title 标题左对齐且无多余间隔 */
 .footer-meta .meta-posts ul,
 .footer-meta .meta-tags ul {
+    margin: 0;
     padding-left: 0;
     list-style: none;
 }
