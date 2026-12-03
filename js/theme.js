@@ -54,6 +54,10 @@
 
     if (captcha && comments && captcha.dataset.sitekey) {
         let widgetId;
+        // 立即禁用提交按钮，验证通过后由 callback 启用。
+        // 不在 PHP 输出 disabled 是为了 theme.js 加载失败时按钮仍可点，
+        // 降级到服务端校验，避免用户卡死无法提交。
+        toggleSubmit(false);
         const render = () => {
             if (!window.turnstile) return;
             try {
@@ -94,6 +98,9 @@
         // 从 bfcache 恢复（如服务端错误页返回）时重置 widget，避免 token 已失效
         window.addEventListener('pageshow', (event) => {
             if (event.persisted && widgetId !== undefined && window.turnstile) {
+                // reset 前先重置 UI，避免短暂残留旧的"已通过"状态
+                setStatus('', '');
+                toggleSubmit(false);
                 window.turnstile.reset(widgetId);
             }
         });

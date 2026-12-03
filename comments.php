@@ -57,7 +57,7 @@ function threadedComments($comments, $options): void
             <textarea name="text" id="textarea" class="form-control" aria-label="Your comment..." placeholder="Your comment..." required><?php echo remiEscape(\Typecho\Cookie::get('__typecho_remember_text')); ?></textarea>
             <?php \Typecho\Cookie::delete('__typecho_remember_text'); ?>
             <p class="comment-notice">发表评论，即代表您授予我们必要的权限以处理和展示评论。评论一经发布无法撤回。<br>除垃圾评论、不合规的评论以外，所有评论都会在通过审核后被展示。<br>头像展示服务由 <a href="https://gravatar.com/" target="_blank" rel="nofollow noopener">Gravatar</a> 提供。</p>
-            <?php if ($this->options->TurnstileSet === 'able'): ?>
+            <?php if ($this->options->TurnstileSet === 'able' && trim((string)$this->options->TurnstileSiteKey)): ?>
             <div class="comment-turnstile">
                 <div data-remi-turnstile data-sitekey="<?php echo remiEscape($this->options->TurnstileSiteKey); ?>"></div>
                 <p class="comment-turnstile-status" data-kind="" role="status" aria-live="polite"></p>
@@ -67,7 +67,7 @@ function threadedComments($comments, $options): void
             <?php endif; ?>
             <div class="form-action-buttons">
                 <div class="cancel-comment-reply"><?php $comments->cancelReply('取消回复 Cancel'); ?></div>
-                <button type="submit" class="submit" id="misubmit"<?php if ($this->options->TurnstileSet === 'able'): ?> disabled<?php endif; ?>> ➤ </button>
+                <button type="submit" class="submit" id="misubmit"> ➤ </button>
             </div>
         </form>
     </div>
