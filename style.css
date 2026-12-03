@@ -722,6 +722,7 @@ textarea:-ms-input-placeholder {
 
 .navbar-search {
     line-height: 70px;
+    position: relative;
     display: inline-block;
     width: 20px;
     padding: 0 40px 0 0;

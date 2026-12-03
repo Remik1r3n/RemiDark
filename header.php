@@ -48,6 +48,15 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
             <?php endwhile; ?>
             <?php if (!$hasSearchLink && $search !== ''): ?>
             <a href="<?php echo remiEscape($search); ?>" class="site-search-link" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></a>
+            <?php elseif (!$hasSearchLink): ?>
+            <div class="navbar-search" tabindex="0" role="search" aria-label="搜索">
+                <i class="icon-search" aria-hidden="true"></i>
+                <form method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>">
+                    <span class="search-box clearfix">
+                        <input type="search" name="s" placeholder="搜索…" maxlength="30" autocomplete="off" required aria-label="输入关键词搜索">
+                    </span>
+                </form>
+            </div>
             <?php endif; ?>
         </nav>
     </div>
