@@ -2039,6 +2039,21 @@ textarea:-ms-input-placeholder {
     border: 1px solid #222;
 }
 
+.comment-form .comment-login-notice {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #999;
+    background: #0a0a0a;
+    border-left: 2px solid #066eac;
+    border-radius: 2px;
+}
+
+.comment-form .comment-login-notice a {
+    color: #066eac;
+}
+
 .comment-form .form-control {
     font-size: 13px;
     display: block;
@@ -2049,9 +2064,22 @@ textarea:-ms-input-placeholder {
     background: #000;
 }
 
+/* 评论表单控件已有自己的 :focus 反馈，关闭全局蓝色焦点环，
+   避免在极简黑底表单上出现刺眼的蓝色外框 */
+.comment-form .form-control:focus-visible,
+.comment-form .submit:focus-visible,
+.comment-form .cancel-comment-reply a:focus-visible {
+    outline: none !important;
+}
+
 .comment-form .form-control:focus {
     border-color: #066eac;
     outline: 0
+}
+
+/* textarea 无边框，用内阴影给出克制的焦点下划线反馈 */
+.comment-form textarea.form-control:focus {
+    box-shadow: inset 0 -1px 0 #066eac;
 }
 
 .comment-form textarea.form-control {
