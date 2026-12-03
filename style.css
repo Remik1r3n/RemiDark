@@ -2040,7 +2040,7 @@ textarea:-ms-input-placeholder {
 }
 
 .comment-form .comment-login-notice {
-    margin: 0 0 10px;
+    margin: 0;
     font-size: 12px;
     line-height: 1.6;
     color: #777;
@@ -2048,6 +2048,17 @@ textarea:-ms-input-placeholder {
 
 .comment-form .comment-login-notice a {
     color: #066eac;
+}
+
+/* 表单内所有 <p> 统一 10px 上下节奏；与相邻元素 margin 折叠，避免
+   全局 p{margin:20px 0} 在表单里串成过大间距 */
+.comment-form p {
+    margin: 10px 0;
+}
+
+.comment-form .comment-turnstile-notice {
+    font-size: 12px;
+    color: #777;
 }
 
 .comment-form .form-control {
@@ -2081,7 +2092,8 @@ textarea:-ms-input-placeholder {
 .comment-form textarea.form-control {
     overflow: auto;
     height: 150px;
-    padding: 10px 0;
+    margin: 10px 0;
+    padding: 0;
     resize: none;
     border-radius: 0
 }

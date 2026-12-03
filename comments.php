@@ -60,7 +60,7 @@ function threadedComments($comments, $options): void
             <?php if ($this->options->TurnstileSet === 'able'): ?>
             <div data-remi-turnstile data-sitekey="<?php echo remiEscape($this->options->TurnstileSiteKey); ?>"></div>
             <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=remiTurnstileReady&amp;render=explicit" defer></script>
-            <p><small>注意：本站评论受 Cloudflare Turnstile 保护。请通过验证后再提交评论。</small></p>
+            <p class="comment-turnstile-notice">注意：本站评论受 Cloudflare Turnstile 保护。请通过验证后再提交评论。</p>
             <?php endif; ?>
             <div class="form-action-buttons">
                 <div class="cancel-comment-reply"><?php $comments->cancelReply('取消回复 Cancel'); ?></div>
