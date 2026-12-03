@@ -2040,14 +2040,10 @@ textarea:-ms-input-placeholder {
 }
 
 .comment-form .comment-login-notice {
-    margin: 0 0 12px;
-    padding: 8px 12px;
+    margin: 0 0 10px;
     font-size: 12px;
     line-height: 1.6;
-    color: #999;
-    background: #0a0a0a;
-    border-left: 2px solid #066eac;
-    border-radius: 2px;
+    color: #777;
 }
 
 .comment-form .comment-login-notice a {
@@ -2214,6 +2210,15 @@ textarea:-ms-input-placeholder {
     padding: 0 30px
 }
 
+.footer-meta .meta-copyright .info-logo {
+    display: block;
+    font-size: 14px;
+    margin: 0 0 10px;
+    padding: 0 0 10px;
+    text-decoration: none;
+    color: #bbb;
+}
+
 .footer-meta .meta-copyright .info-text p {
     font-size: 13px;
     line-height: 20px;
@@ -2223,6 +2228,13 @@ textarea:-ms-input-placeholder {
 
 .footer-meta .meta-copyright .info-text a {
     color: #767676
+}
+
+/* 页脚列表去除全局 ul 的 30px 左缩进，使其与 .meta-title 标题左对齐 */
+.footer-meta .meta-posts ul,
+.footer-meta .meta-tags ul {
+    padding-left: 0;
+    list-style: none;
 }
 
 .not-by-ai-badge {
