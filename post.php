@@ -1,145 +1,60 @@
-<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
-<?php $this->need('header.php'); ?>
-
-<?php if ($this->options->postshowthumb == 'able'): if (isset($this->___fields()['thumb'])): ?>
-<div class="post-header-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php parseFieldsThumb($this);?>);">
-	<div class="post-header-thumb-op" style="background-image:url(<?php parseFieldsThumb($this);?>);"></div>
-	<div class="post-header-thumb-cover">
-		<div class="post-header-thumb-container">
-			<div class="post-header-thumb-title">
-				<?php $this->title() ?>
-			</div>
-			<div class="post-header-thumb-meta">
-				<time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time>, Tags: <?php $this->category(','); ?>, <a href="#comments"><?php $this->commentsNum(_t(' 0 comment'), _t(' 1 comment'), _t(' %d comments')); ?></a>
-			</div>
-			<div class="post-tags">
-				<?php $this->tags(' ', true, ''); ?>
-			</div>
-		</div>
-	</div>
-</div>
-<?php else : ?>
-<?php $thumb = showThumb($this,null,true);?>
-<?php if(!empty($thumb)):?>
-<div class="post-header-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>">
-	<div class="post-header-thumb-op" style="background-image:url(<?php echo $thumb;?>);"></div>
-	<div class="post-header-thumb-cover">
-		<div class="post-header-thumb-container">
-			<div class="post-header-thumb-title">
-				<?php $this->title() ?>
-			</div>
-			<div class="post-header-thumb-meta">
-				<time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time>, Tags: <?php $this->category(','); ?>, <a href="#comments"><?php $this->commentsNum(_t(' 0 comment'), _t(' 1 comment'), _t(' %d comments')); ?></a>
-			</div>
-			<div class="post-tags">
-				<?php $this->tags(' ', true, ''); ?>
-			</div>
-		</div>
-	</div>
-</div>
-<?php else : ?>
-<div class="post-header-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>">
-	<div class="post-header-thumb-op" style="background-image:url(<?php $this->options->themeUrl('images/thumbs/'.mt_rand(0,9).'.jpg'); ?>);"></div>
-	<div class="post-header-thumb-cover">
-		<div class="post-header-thumb-container">
-			<div class="post-header-thumb-title">
-				<?php $this->title() ?>
-			</div>
-			<div class="post-header-thumb-meta">
-				<time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time>, Tags: <?php $this->category(','); ?>, <a href="#comments"><?php $this->commentsNum(_t(' 0 comment'), _t(' 1 comment'), _t(' %d comments')); ?></a>
-			</div>
-			<div class="post-tags">
-				<?php $this->tags(' ', true, ''); ?>
-			</div>
-		</div>
-	</div>
-</div>
-<?php endif;endif;endif; ?>
-
-<article class="main-content <?php if ($this->options->postshowthumb == 'able'): ?>post-page<?php else: ?>page-page<?php endif; ?>" itemscope itemtype="http://schema.org/Article">
-	<div class="post-header">
-		<div class="post-title" itemprop="name headline">
-			<?php $this->title() ?>
-		</div>
-		<div class="post-data">
-			<time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time>, Tags: <?php $this->category(','); ?>, <a href="#comments"><?php $this->commentsNum(_t(' 0 comment'), _t(' 1 comment'), _t(' %d comments')); ?></a>
-		</div>
-	</div>
-	<div id="post-content" class="post-content" itemprop="articleBody">
-        <p class="post-tags">
-            <?php $this->tags(' ', true, ''); ?>
-        </p>
-		<?php parseContent($this); ?>
-		<p class="post-info">
-			本站文章除注明转载/出处外，</br>均为本站原创或翻译，</br>并在 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="external nofollow">知识共享署名 4.0</a> 国际许可协议下提供。</br>若有相关的疑问或质疑，请留下评论，或<a href="<?php $this->options->contactPage(); ?>">联系我</a>。
-		</p>
-	</div>
-</article>
-
-<div id="post-bottom-bar" class="post-bottom-bar">
-	<div class="bottom-bar-inner">
-		<div class="bottom-bar-items social-share left">
-			<span class="bottom-bar-item">🔁 Share</span>
-			<span class="bottom-bar-item bottom-bar-x"><a href="https://twitter.com/intent/tweet?url=<?php echo urlencode($this->permalink()); ?>&text=<?php echo urlencode($this->title()); ?>" target="_blank" title="<?php $this->title() ?>" rel="nofollow">Twitter (X)</a></span>
-			<span class="bottom-bar-item bottom-bar-weibo"><a href="http://service.weibo.com/share/share.php?url=<?php echo urlencode($this->permalink()); ?>&amp;title=<?php echo urlencode($this->title()); ?>" target="_blank" title="<?php $this->title() ?>" rel="nofollow">Weibo</a></span>
-			<span class="bottom-bar-item bottom-bar-qrcode"><a href="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=<?php echo urlencode($this->permalink()); ?>" target="_blank" rel="nofollow">QR Code</a></span>
-		</div>
-		<div class="bottom-bar-items right">
-			<span class="bottom-bar-item"><?php theNext($this); ?></span>
-			<span class="bottom-bar-item"><?php thePrev($this); ?></span>
-			<span class="bottom-bar-item"><a href="#footer">⬇</a></span>
-			<span class="bottom-bar-item"><a href="#">⬆</a></span>
-		</div>
-	</div>
-</div>
-
-<?php if ($this->options->relatedPosts == 'able'): ?>
-<?php $this->related(6)->to($relatedPosts); ?>
-<?php if($relatedPosts->have()): ?>
-<div class="related-post-lists">
-	<div class="post-lists">
-		<div class="post-lists-body">
-		<?php while($relatedPosts->next()): ?>
-			<div class="post-list-item">
-				<div class="post-list-item-container">
-					<div class="item-label">
-						<div class="item-title"><a href="<?php $relatedPosts->permalink() ?>"><?php $relatedPosts->title() ?></a></div>
-						<div class="item-meta clearfix">
-							<?php if (array_key_exists('book',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-book" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('game',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-game" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('note',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-note" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('chat',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-chat" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('code',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-code" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('image',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-image" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('web',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-web" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('link',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-link" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('design',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-design" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (array_key_exists('lock',$relatedPosts->___fields())): ?>
-							<div class="item-meta-ico bg-ico-lock" style="background: url(<?php $relatedPosts->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php else : ?>
-							<div class="item-meta-ico bg-ico-<?php echo randBgIco(); ?>" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-	                        <?php endif; ?>
-							<div class="item-meta-cat"><?php $relatedPosts->category(''); ?></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		<?php endwhile; ?>
-		</div>
-	</div>
-</div>
-<?php endif; ?>
-<?php endif; ?>
-
-<?php $this->need('comments.php'); ?>
-
+<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+$this->need('header.php');
+$hasHero = !$this->hidden && $this->options->postshowthumb === 'able';
+$contact = remiWebUrl($this->options->contactPage, true);
+$share = ['url' => html_entity_decode($this->permalink, ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'text' => html_entity_decode($this->title, ENT_QUOTES | ENT_HTML5, 'UTF-8')];
+?>
+<main id="main-content" tabindex="-1">
+    <article itemscope itemtype="https://schema.org/Article">
+        <header class="<?php echo $hasHero ? 'post-header-thumb ' . remiPostColor($this) : 'main-content page-page post-page-heading'; ?>">
+            <?php if ($hasHero): ?>
+            <img class="post-header-thumb-op" src="<?php echo remiEscape(remiPostThumb($this)); ?>" alt="" fetchpriority="high">
+            <?php endif; ?>
+            <div class="<?php echo $hasHero ? 'post-header-thumb-cover' : 'post-header'; ?>">
+                <div<?php if ($hasHero): ?> class="post-header-thumb-container"<?php endif; ?>>
+                    <h1 class="<?php echo $hasHero ? 'post-header-thumb-title' : 'post-title'; ?>" itemprop="headline"><?php echo remiEscape($this->title); ?></h1>
+                    <div class="<?php echo $hasHero ? 'post-header-thumb-meta' : 'post-data'; ?>">
+                        <time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time><?php if (!$this->hidden): ?>, Categories: <?php $this->category(','); ?>, <a href="#comments"><?php $this->commentsNum(_t(' 0 comment'), _t(' 1 comment'), _t(' %d comments')); ?></a><?php endif; ?>
+                    </div>
+                    <?php if (!$this->hidden): ?><div class="post-tags"><?php $this->tags(' ', true, ''); ?></div><?php endif; ?>
+                </div>
+            </div>
+        </header>
+        <div class="main-content post-page article-inner">
+            <?php if (!$this->hidden && $this->options->tableOfContents === 'able'): ?>
+            <nav class="article-toc" hidden><ol></ol></nav>
+            <?php endif; ?>
+            <div id="post-content" class="post-content" itemprop="articleBody"><?php parseContent($this); ?></div>
+            <?php if (!$this->hidden): ?>
+            <p class="post-info">本站文章除注明转载/出处外，<br>均为本站原创或翻译，<br>并在 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="external nofollow noopener">知识共享署名 4.0</a> 国际许可协议下提供。<br>若有相关的疑问或质疑，请留下评论<?php if ($contact !== ''): ?>，或<a href="<?php echo remiEscape($contact); ?>">联系我</a><?php endif; ?>。</p>
+            <nav class="article-actions">
+                <div class="article-share">
+                    <span>🔁 Share</span>
+                    <a class="share-x" href="https://twitter.com/intent/tweet?<?php echo remiEscape(http_build_query($share, '', '&', PHP_QUERY_RFC3986)); ?>" target="_blank" rel="nofollow noopener" title="<?php echo remiEscape($this->title); ?>">Twitter (X)</a>
+                    <a class="share-weibo" href="https://service.weibo.com/share/share.php?<?php echo remiEscape(http_build_query(['url' => $share['url'], 'title' => $share['text']], '', '&', PHP_QUERY_RFC3986)); ?>" target="_blank" rel="nofollow noopener" title="<?php echo remiEscape($this->title); ?>">Weibo</a>
+                    <a class="share-qrcode" href="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=<?php echo rawurlencode($share['url']); ?>" target="_blank" rel="nofollow noopener">QR Code</a>
+                </div>
+                <div class="article-jump">
+                    <?php theNext($this); thePrev($this); ?>
+                </div>
+            </nav>
+            <?php endif; ?>
+        </div>
+    </article>
+    <?php if (!$this->hidden): ?>
+    <?php if ($this->options->relatedPosts === 'able'): ?>
+        <?php $this->related(6)->to($relatedPosts); ?>
+        <?php if ($relatedPosts->have()): ?>
+        <div class="main-content related-articles">
+            <ul>
+                <?php while ($relatedPosts->next()): ?>
+                <li><a href="<?php echo remiEscape($relatedPosts->permalink); ?>"><?php echo remiEscape($relatedPosts->title); ?></a></li>
+                <?php endwhile; ?>
+            </ul>
+        </div>
+        <?php endif; ?>
+    <?php endif; ?>
+    <?php $this->need('comments.php'); ?>
+    <?php endif; ?>
+</main>
 <?php $this->need('footer.php'); ?>

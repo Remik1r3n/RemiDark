@@ -1,85 +1,54 @@
-<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
+<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+$favicon = remiWebUrl($this->options->favicon, true);
+$search = remiWebUrl($this->options->searchPage, true);
+$this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
+?>
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <meta charset="<?php $this->options->charset(); ?>"><?php if ($this->options->DnsPrefetch): ?>
-    <meta http-equiv="x-dns-prefetch-control" content="on"><?php if ($this->options->cdn_add): ?>
-    <link rel="dns-prefetch" href="<?php $this->options->cdn_add(); ?>" /><?php endif; ?>
-    <link rel="dns-prefetch" href="//cdn.bootcss.com" />
-    <link rel="dns-prefetch" href="//secure.gravatar.com" /><?php endif; ?>
-    <meta http-equiv="X-UA-Compatible" content="IE=edge, chrome=1">
-    <meta name="renderer" content="webkit">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta http-equiv="Cache-Control" content="no-transform"/>
-    <meta http-equiv="Cache-Control" content="no-siteapp"/><?php if($this->options->favicon): ?>
-    <link rel="shortcut icon" href="<?php $this->options->favicon(); ?>"><?php endif;?>
-    <title><?php $this->archiveTitle(array(
-    'category'  =>  _t(' %s '),
-    'search'    =>  _t(' %s '),
-    'tag'       =>  _t(' %s '),
-    'author'    =>  _t(' %s '),
-    'date'      =>  _t(' %s ')
-    ), '', ' - '); ?><?php $this->options->title(); ?></title>
-    <meta name="keywords" content="<?php $this->keywords(); ?>" />
-    <?php $this->header('keywords=&generator=&template=&pingback=&xmlrpc=&wlw=&commentReply=&rss1=&rss2=&atom='); ?>
-    <link href="https://lf9-cdn-tos.bytecdntp.com/cdn/expire-1-M/highlight.js/11.4.0/styles/xcode.min.css" rel="stylesheet">
-    <link href="<?php $this->options->themeUrl('style.css'); ?>" rel="stylesheet">
-    <!--[if lt IE 9]>
-    <script src="//cdn.bootcss.com/html5shiv/r29/html5.min.js"></script>
-    <script src="//cdn.bootcss.com/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    <meta charset="<?php echo remiEscape($this->options->charset); ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title><?php $title = $this->getArchiveTitle(); if ($title !== null && $title !== '') { $format = in_array($this->getArchiveType(), ['category', 'search', 'tag', 'date'], true) ? _t(' %s ') : '%s'; echo sprintf(remiEscape($format), remiEscape($title)) . ' - '; } ?><?php echo remiEscape($this->options->title); ?></title>
+    <?php if ($favicon !== ''): ?>
+    <link rel="icon" href="<?php echo remiEscape($favicon); ?>">
+    <?php endif; ?>
+    <?php $this->header('generator=&template=&pingback=&xmlrpc=&wlw=&rss1='); ?>
+    <?php if ($this->is('single') && $this->options->useHighline === 'able'): ?>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js" defer></script>
+    <?php endif; ?>
+    <link rel="stylesheet" href="<?php echo remiEscape(remiThemeAsset('style.css')); ?>">
+    <script src="<?php echo remiEscape(remiThemeAsset('js/theme.js')); ?>" defer></script>
+    <?php if ($this->is('single') && $this->options->useMathjax === 'able'): ?>
+    <script src="<?php echo remiEscape(remiThemeAsset('js/mathjax-config.js')); ?>" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" defer></script>
+    <?php endif; ?>
 </head>
-<body class="<?php if (isset($this->___fields()['archive'])): ?>bg-grey<?php elseif($this->is('archive')&&($this->options->colorBgPosts == 'defaultColor')): ?>bg-grey<?php elseif($this->is('archive')&&($this->options->colorBgPosts == 'customColor')): ?>bg-white<?php elseif(!$this->is('single')): ?>bg-grey<?php endif; ?>" gtools_scp_screen_capture_injected="true">
+<body>
 <!--[if lt IE 8]>
 <div class="browsehappy" role="dialog">
     当前网页 <strong>不支持</strong> 你正在使用的浏览器. 为了正常的访问, 请 <a href="http://browsehappy.com/" target="_blank">升级你的浏览器</a>。
 </div>
 <![endif]-->
-<header id="header" class="header bg-white">
+<header id="header" class="header">
     <div class="navbar-container">
-        <a href="<?php $this->options->siteUrl(); ?>" class="navbar-logo">
-            <?php $this->options->title() ?>
-        </a>
-        <div class="navbar-menu">
-			<?php if ($this->options->categoryNav == 'able'): ?>
-            <?php $this->widget('Widget_Metas_Category_List')->to($category);?>
-            <?php while ($category->next()):?>
-            <a<?php if($this->is('post')):?> <?php if($this->category == $category->slug):?> class="current"<?php endif;?><?php else:?><?php if($this->is('category', $category->slug)):?> class="current"<?php endif;?> <?php endif;?> href="<?php $category->permalink();?>"><?php $category->name();?></a>
+        <a href="<?php echo remiEscape($this->options->siteUrl); ?>" class="navbar-logo" id="site-title"><?php echo remiEscape($this->options->title); ?></a>
+        <nav class="site-menu">
+            <?php $hasSearchLink = false; ?>
+            <?php while ($pages->next()): ?>
+                <?php
+                $url = remiWebUrl($pages->permalink, true);
+                $isSearchLink = $search !== ''
+                    ? rtrim($search, '/') === rtrim($url, '/')
+                    : $pages->template === 'page-search.php' && empty($pages->password);
+                $hasSearchLink = $hasSearchLink || $isSearchLink;
+                ?>
+                <a href="<?php echo remiEscape($url); ?>"<?php if ($this->is('page', $pages->slug)): ?> aria-current="page"<?php endif; ?><?php if ($isSearchLink): ?> class="site-search-link" aria-label="<?php echo remiEscape($pages->title); ?>"<?php endif; ?>><?php if ($isSearchLink): ?><i class="icon-search" aria-hidden="true"></i><?php else: echo remiEscape($pages->title); endif; ?></a>
             <?php endwhile; ?>
+            <?php if (!$hasSearchLink): ?>
+            <a href="<?php echo remiEscape($search !== '' ? $search : '#footer-search'); ?>" class="site-search-link" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></a>
             <?php endif; ?>
-            <?php $this->widget('Widget_Contents_Page_List')->to($pages); ?>
-            <?php while($pages->next()): ?>
-            <a<?php if($this->is('page', $pages->slug)): ?> class="current"<?php endif; ?> href="<?php $pages->permalink(); ?>"><?php $pages->title(); ?></a>
-            <?php endwhile; ?>
-        </div>
-        <?php if($this->options->searchPage): ?>
-        <a href="<?php $this->options->searchPage(); ?>" class="navbar-search">
-            <span class="icon-search"></span>
-        </a>
-        <?php else: ?>
-        <div class="navbar-search" onclick="">
-            <span class="icon-search"></span>
-            <form id="search" method="post" action="<?php $this->options->siteUrl(); ?>" role="search">
-                <span class="search-box">
-                    <input type="text" id="input" class="input" name="s" required="true" placeholder="Search..." maxlength="30" autocomplete="off">
-                </span>
-            </form>
-        </div>
-        <?php endif;?>
-        <div class="navbar-mobile-menu" onclick="">
-            <span class="icon-menu cross"><span class="middle"></span></span>
-            <ul>
-			    <?php if ($this->options->categoryNav == 'able'): ?>
-                <?php $this->widget('Widget_Metas_Category_List')->to($category);?>
-                <?php while ($category->next()):?>
-                <li><a<?php if($this->is('post')):?> <?php if($this->category == $category->slug):?> class="current"<?php endif;?><?php else:?><?php if($this->is('category', $category->slug)):?> class="current"<?php endif;?> <?php endif;?> href="<?php $category->permalink();?>"><?php $category->name();?></a></li>
-                <?php endwhile; ?>
-                <?php endif; ?>
-                <?php $this->widget('Widget_Contents_Page_List')->to($pages); ?>
-                <?php while($pages->next()): ?>
-                <li><a<?php if($this->is('page', $pages->slug)): ?> class="current"<?php endif; ?> href="<?php $pages->permalink(); ?>"><?php $pages->title(); ?></a></li>
-                <?php endwhile; ?>
-            </ul>
-        </div>
+        </nav>
     </div>
 </header>

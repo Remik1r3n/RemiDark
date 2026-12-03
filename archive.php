@@ -1,64 +1,31 @@
-<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
-<?php $this->need('header.php'); ?>
-
-<div class="main-content common-page clearfix">
+<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+$this->need('header.php');
+$heading = $this->getArchiveTitle();
+$titles = ['category' => _t('Category: %s'), 'search' => _t('Search: %s'), 'tag' => _t('Tag: %s'), 'author' => _t('Author: %s'), 'date' => _t('Date: %s')];
+?>
+<main id="main-content" tabindex="-1" class="main-content common-page clearfix">
     <div class="common-item">
-        <div class="common-title">
-            <?php $this->archiveTitle(array(
-		        'category'  =>  _t('Category: %s'),
-		        'search'    =>  _t('Search: %s'),
-		        'tag'       =>  _t('Tag: %s'),
-		        'author'    =>  _t('Author: %s'),
-		        'date'      =>  _t('Date: %s')
-		    ), '', ''); ?>
-        </div>
-        <div class="post-lists">
-			<div class="post-lists-body">
-				<?php if ($this->have()): ?>
-				<?php while($this->next()): ?>
-				<div class="post-list-item">
-					<div class="post-list-item-container <?php if ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>">
-						<div class="item-label <?php if ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>">
-							<div class="item-title"><a href="<?php $this->permalink() ?>"><?php $this->title() ?></a></div>
-							<div class="item-meta clearfix">
-								<?php if (isset($this->___fields()['book'])): ?>
-								<div class="item-meta-ico bg-ico-book" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['game'])): ?>
-								<div class="item-meta-ico bg-ico-game" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['note'])): ?>
-								<div class="item-meta-ico bg-ico-note" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['chat'])): ?>
-								<div class="item-meta-ico bg-ico-chat" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['code'])): ?>
-								<div class="item-meta-ico bg-ico-code" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['image'])): ?>
-								<div class="item-meta-ico bg-ico-image" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['web'])): ?>
-								<div class="item-meta-ico bg-ico-web" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['link'])): ?>
-								<div class="item-meta-ico bg-ico-link" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['design'])): ?>
-								<div class="item-meta-ico bg-ico-design" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php elseif (isset($this->___fields()['lock'])): ?>
-								<div class="item-meta-ico bg-ico-lock" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-								<?php else : ?>
-								 <div class="item-meta-ico bg-ico-<?php echo randBgIco(); ?>" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-	                            <?php endif; ?>
-								<div class="item-meta-date"> <?php $this->date('Y/m/d'); ?> </div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<?php endwhile; ?>
-				<?php else: ?>
-                <div class="post-list-item"><?php _e('无结果。请尝试更换关键词。</br>No results. Try using different keywords.'); ?></div>
-		        <?php endif; ?>
-			</div>
-		</div>
-	</div>
-	<div class="lists-navigator clearfix">
-        <?php $this->pageNav('⬅','➡'); ?>
+        <h1 class="common-title"><?php echo sprintf(remiEscape($titles[$this->getArchiveType()] ?? '%s'), remiEscape($heading)); ?></h1>
+        <?php if ($this->have()): ?>
+        <div class="post-lists"><div class="post-lists-body">
+            <?php while ($this->next()): $color = remiPostColor($this, ''); ?>
+            <article class="post-list-item">
+                <div class="post-list-item-container <?php echo $color; ?>">
+                    <div class="item-label <?php echo $color; ?>">
+                        <h2 class="item-title"><a href="<?php echo remiEscape($this->permalink); ?>"><?php echo remiEscape($this->title); ?></a></h2>
+                        <div class="item-meta clearfix">
+                            <div class="item-meta-ico bg-ico-<?php echo remiPostIcon($this); ?>" aria-hidden="true"></div>
+                            <time class="item-meta-date" datetime="<?php $this->date('c'); ?>"><?php $this->date('Y/m/d'); ?></time>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <?php endwhile; ?>
+        </div></div>
+        <?php else: ?>
+        <div class="post-list-item"><?php _e('无结果。请尝试更换关键词。<br>No results. Try using different keywords.'); ?></div>
+        <?php endif; ?>
     </div>
-</div>
-
+    <nav class="lists-navigator clearfix"><?php $this->pageNav('⬅','➡'); ?></nav>
+</main>
 <?php $this->need('footer.php'); ?>

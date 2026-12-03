@@ -1,34 +1,29 @@
 <?php
 /**
-* Template Page of Timeline Archives
-*
-* @package custom
-*/
+ * Template Page of Timeline Archives
+ * @package custom
+ */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 $this->need('header.php');
 ?>
-
-<div class="main-content archive-page clearfix">
-	<?php
-    $stat = Typecho_Widget::widget('Widget_Stat');
-    $this->widget('Widget_Contents_Post_Recent', 'pageSize='.$stat->publishedPostsNum)->to($archives);
-    $year=0; $i=0; $j=0;
-    $output = '<div class="categories-item">';
-    while($archives->next()){
-        $year_tmp = date('Y',$archives->created);
-        $y=$year; 
-        if ($year > $year_tmp) {
-            $output .= '</div></div>';
-        }
-        if ($year != $year_tmp) {
-			 $year = $year_tmp;
-			 $output .= '<a href="'.$this->options->siteUrl.''.date('Y',$archives->created).'"><div class="categories-title">'.date('Y',$archives->created).'</div></a><div class="post-lists"><div class="post-lists-body">';
-        }
-        $output .= '<div class="post-list-item"><div class="post-list-item-container"><div class="item-label"><div class="item-title"><a href="'.$archives->permalink .'">'. $archives->title .'</a></div><div class="item-meta clearfix"><div class="item-meta-date"> '.date('Y/m/d',$archives->created).' </div></div></div></div></div>';
-    }
-    $output .= '</div></div></div>';
-    echo $output;
-    ?>
-</div>
-
+<main id="main-content" tabindex="-1" class="main-content page-page">
+    <div class="post-content" id="post-content">
+        <?php if (!$this->hidden): ?>
+        <?php $this->widget('Widget_Contents_Post_Recent@remiTimeline', 'pageSize=50')->to($recent); ?>
+        <?php if ($recent->have()): ?>
+        <?php $year = null; while ($recent->next()): ?>
+            <?php $currentYear = $recent->date->format('Y'); if ($currentYear !== $year): ?>
+                <?php if ($year !== null): ?></ul></section><?php endif; ?>
+                <?php $year = $currentYear; ?>
+                <section><h2><?php echo remiEscape($year); ?></h2><ul>
+            <?php endif; ?>
+            <li><a href="<?php echo remiEscape($recent->permalink); ?>"><?php echo remiEscape($recent->title); ?></a> <time datetime="<?php $recent->date('c'); ?>"><?php $recent->date('Y/m/d'); ?></time></li>
+        <?php endwhile; ?>
+        </ul></section>
+        <?php endif; ?>
+        <?php else: ?>
+        <?php parseContent($this); ?>
+        <?php endif; ?>
+    </div>
+</main>
 <?php $this->need('footer.php'); ?>

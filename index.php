@@ -4,112 +4,51 @@
  *
  * @package RemiDark Theme
  * @author Remik1r3n
- * @version 1.6.2_R1.07
+ * @version 2.0-beta1
  * @link https://remiki.ren
- * 
- * 
  */
-
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 $this->need('header.php');
+$three = $this->options->postListSwitch === 'threeList';
 ?>
-
-<div class="main-content index-page clearfix <?php if ($this->options->postListSwitch == 'oneList'): ?>onelist-page<?php endif; ?>">
-	<div class="post-lists">
-		<div class="post-lists-body">
-		<?php while($this->next()): ?>
-			<?php if ($this->options->postListSwitch == 'threeList'): ?>
-			<div class="post-list-item">
-				<div class="post-list-item-container">
-					<?php if (isset($this->___fields()['thumb'])): ?>
-					<div class="item-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php parseFieldsThumb($this);?>);"></div>
-            <?php else : ?>
-            <?php $thumb = showThumb($this,null,true);?>
-            <?php if(!empty($thumb)):?>
-            <div class="item-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php echo $thumb;?>);"></div>
-        	<?php else : ?>
-            <div class="item-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php $this->options->themeUrl('images/thumbs/'.mt_rand(0,9).'.jpg'); ?>);"></div>
-            <?php endif; ?>
-					<?php endif; ?>
-					<a href="<?php $this->permalink() ?>">
-	                	<div class="item-desc">
-							<p><?php $this->excerpt(75, '...');?></p>
-						</div>
-					</a>
-					<div class="item-slant reverse-slant <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>"></div>
-					<div class="item-slant"></div>
-					<div class="item-label">
-						<div class="item-title"><a href="<?php $this->permalink(); ?>"><?php $this->title(); ?></a></div>
-						<div class="item-meta clearfix">
-							<div class="item-meta-date"><time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"><?php $this->date('Y/m/d'); ?></time></div>
-							<?php if (isset($this->___fields()['book'])): ?>
-							<div class="item-meta-ico bg-ico-book" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['game'])): ?>
-							<div class="item-meta-ico bg-ico-game" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['note'])): ?>
-							<div class="item-meta-ico bg-ico-note" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['chat'])): ?>
-							<div class="item-meta-ico bg-ico-chat" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['code'])): ?>
-							<div class="item-meta-ico bg-ico-code" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['image'])): ?>
-							<div class="item-meta-ico bg-ico-image" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['web'])): ?>
-							<div class="item-meta-ico bg-ico-web" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['link'])): ?>
-							<div class="item-meta-ico bg-ico-link" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['design'])): ?>
-							<div class="item-meta-ico bg-ico-design" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php elseif (isset($this->___fields()['lock'])): ?>
-							<div class="item-meta-ico bg-ico-lock" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-							<?php else : ?>
-							<div class="item-meta-ico bg-ico-<?php echo randBgIco(); ?>" style="background: url(<?php $this->options->themeUrl('images/bg-ico.png'); ?>) no-repeat;background-size: 40px auto;"></div>
-                            <?php endif; ?>
-							<div class="item-meta-cat"><?php $this->category(''); ?></div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<?php endif; ?>
-			<?php if ($this->options->postListSwitch == 'oneList'): ?>
-			<div class="post-onelist-item">
-				<div class="post-onelist-item-container">
-					<a href="<?php $this->permalink(); ?>">
-					<?php if (isset($this->___fields()['thumb'])): ?>
-						<div class="onelist-item-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php parseFieldsThumb($this);?>);"></div>
-            <?php else : ?>
-            <?php $thumb = showThumb($this,null,true);?>
-            <?php if(!empty($thumb)):?>
-            	<div class="onelist-item-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php echo $thumb;?>);"></div>
-        	<?php else : ?>
-        		<div class="onelist-item-thumb <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>" style="background-image:url(<?php $this->options->themeUrl('images/thumbs/'.mt_rand(0,9).'.jpg'); ?>);"></div>
-            <?php endif; ?>
-					<?php endif; ?>
-					</a>
-					<div class="onelist-item-info">
-						<div class="item-title">
-							<a href="<?php $this->permalink(); ?>"><?php $this->title(); ?></a>
-						</div>
-						<div class="item-meta">
-							<time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time>, Tags: <?php $this->category(','); ?> </a>
-						</div>
-						<div class="item-meta-hr <?php if ($this->options->colorBgPosts == 'defaultColor'): ?> bg-deepgrey<?php elseif ($this->options->colorBgPosts == 'customColor'): ?><?php if (isset($this->___fields()['green'])): ?> bg-green<?php elseif (isset($this->___fields()['red'])): ?> bg-red<?php elseif (isset($this->___fields()['yellow'])): ?> bg-yellow<?php elseif (isset($this->___fields()['blue'])): ?> bg-blue<?php elseif (isset($this->___fields()['purple'])): ?> bg-purple<?php else : ?> bg-<?php echo randBgColor(); ?><?php endif; ?><?php endif; ?>"></div>
-						<div class="item-content">
-							<p><?php $this->excerpt(150, '...');?></p>
-						</div>
-						<div class="item-readmore">
-							<a href="<?php $this->permalink(); ?>"> Read → </a>
-						</div>
-					</div>
-				</div>
-			</div>
-			<?php endif; ?>
-		<?php endwhile; ?>
-		</div>
-	</div>
-	<div class="lists-navigator clearfix">
-    <?php $this->pageNav('⬅','➡','2','...'); ?>
-  </div>
-</div>
-
+<main id="main-content" tabindex="-1" class="main-content index-page clearfix<?php echo $three ? '' : ' onelist-page'; ?>">
+    <div class="post-lists"><div class="post-lists-body">
+        <?php $first = true; while ($this->next()):
+            $color = remiPostColor($this);
+            $thumb = remiEscape(remiPostThumb($this));
+        ?>
+        <?php if ($three): ?>
+        <article class="post-list-item">
+            <div class="post-list-item-container">
+                <img class="item-thumb <?php echo $color; ?>" src="<?php echo $thumb; ?>" alt=""<?php if (!$first): ?> loading="lazy"<?php endif; ?> decoding="async">
+                <div class="item-desc"><p><?php $this->excerpt(75, '...'); ?></p></div>
+                <div class="item-slant reverse-slant <?php echo $color; ?>"></div><div class="item-slant"></div>
+                <div class="item-label">
+                    <h2 class="item-title"><a href="<?php echo remiEscape($this->permalink); ?>"><?php echo remiEscape($this->title); ?></a></h2>
+                    <div class="item-meta clearfix">
+                        <time class="item-meta-date" datetime="<?php $this->date('c'); ?>"><?php $this->date('Y/m/d'); ?></time>
+                        <div class="item-meta-ico bg-ico-<?php echo remiPostIcon($this); ?>" aria-hidden="true"></div>
+                        <div class="item-meta-cat"><?php $this->category(''); ?></div>
+                    </div>
+                </div>
+            </div>
+        </article>
+        <?php else: ?>
+        <article class="post-onelist-item">
+            <div class="post-onelist-item-container">
+                <img class="onelist-item-thumb <?php echo $color; ?>" src="<?php echo $thumb; ?>" alt=""<?php if (!$first): ?> loading="lazy"<?php endif; ?> decoding="async">
+                <div class="onelist-item-info">
+                    <h2 class="item-title"><a href="<?php echo remiEscape($this->permalink); ?>"><?php echo remiEscape($this->title); ?></a></h2>
+                    <div class="item-meta"><time datetime="<?php $this->date('c'); ?>"> <?php $this->date('Y/m/d'); ?></time>, Categories: <?php $this->category(','); ?></div>
+                    <div class="item-meta-hr <?php echo $color; ?>"></div>
+                    <div class="item-content"><p><?php $this->excerpt(150, '...'); ?></p></div>
+                    <a href="<?php echo remiEscape($this->permalink); ?>"> Read → </a>
+                </div>
+            </div>
+        </article>
+        <?php endif; ?>
+        <?php $first = false; endwhile; ?>
+    </div></div>
+    <nav class="lists-navigator clearfix"><?php $this->pageNav('⬅','➡', 2, '...'); ?></nav>
+</main>
 <?php $this->need('footer.php'); ?>

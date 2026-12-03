@@ -1,257 +1,70 @@
-<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
+<?php if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+$socialLinks = [
+    ['微博', 'weibo', $this->options->socialweibo],
+    ['知乎', 'zhihu', $this->options->socialzhihu],
+    ['RSS', 'rss', $this->options->feedUrl],
+    ['GitHub', 'github', $this->options->socialgithub],
+    ['X (Twitter)', 'twitter', $this->options->socialtwitter],
+];
+?>
 
-<footer id="footer" class="footer <?php if (isset($this->___fields()['archive'])): ?>bg-white<?php elseif($this->is('archive')&&($this->options->colorBgPosts == 'defaultColor')): ?>bg-white<?php elseif($this->is('archive')&&($this->options->colorBgPosts == 'customColor')): ?>bg-grey<?php elseif($this->is('single')): ?>bg-white<?php endif; ?>">
+<footer id="footer" class="footer bg-white">
     <div class="footer-social">
         <div class="footer-container clearfix">
             <div class="social-list">
-            <?php if ($this->options->socialweibo): ?>
-                <a class="social weibo" target="blank" href="<?php $this->options->socialweibo(); ?>">微博</a>
-            <?php endif; ?>
-            <?php if ($this->options->socialzhihu): ?>
-                <a class="social zhihu" target="blank" href="<?php $this->options->socialzhihu(); ?>">知乎</a>
-            <?php endif; ?>
-                <a class="social rss" target="blank" href="<?php $this->options->siteUrl(); ?>feed/">RSS</a>
-            <?php if ($this->options->socialgithub): ?>
-                <a class="social github" target="blank" href="<?php $this->options->socialgithub(); ?>">GitHub</a>
-            <?php endif; ?>
-            <?php if ($this->options->socialtwitter): ?>
-                <a class="social twitter" target="blank" href="<?php $this->options->socialtwitter(); ?>">X (Twitter)</a>
-            <?php endif; ?>
+                <?php foreach ($socialLinks as [$label, $class, $url]): ?>
+                    <?php if (($url = remiWebUrl($url, true)) !== ''): ?>
+                    <a class="social <?php echo $class; ?>" href="<?php echo remiEscape($url); ?>"><?php echo $label; ?></a>
+                    <?php endif; ?>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>
     <div class="footer-meta">
-        <div class="footer-container">
+        <div class="footer-container clearfix">
+            <?php if (remiWebUrl($this->options->searchPage, true) === ''): ?>
+            <form id="footer-search" class="search-page" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search" tabindex="-1">
+                <span class="search-box clearfix">
+                    <input type="search" name="s" class="input" aria-label="Search..." placeholder="Search..." maxlength="30" autocomplete="off" required>
+                    <button type="submit" class="spsubmit" aria-label="Search..."><i class="icon-search" aria-hidden="true"></i></button>
+                </span>
+            </form>
+            <?php endif; ?>
             <div class="meta-item meta-copyright">
                 <div class="meta-copyright-info">
-                    <a href="<?php $this->options->siteUrl(); ?>" class="info-logo">
-                        <?php $this->options->title() ?>
-                    </a>
+                    <a href="<?php echo remiEscape($this->options->siteUrl); ?>" class="info-logo"><?php echo remiEscape($this->options->title); ?></a>
                     <div class="info-text">
                         <p>Powered by Typecho</p>
-                        <p>Theme RemiDark by <a href="https://remiki.ren/" target="_blank">Remi</a></p>
-                        <p>Based on <a href="https://github.com/chakhsu/pinghsu" target="blank">Pinghsu</a> by <a href="https://www.linpx.com/" target="_blank">Chakhsu</a></p>
+                        <p>Theme RemiDark by <a href="https://remiki.ren/">Remi</a></p>
+                        <p>Based on <a href="https://github.com/chakhsu/pinghsu">Pinghsu</a> by <a href="https://www.linpx.com/">Chakhsu</a></p>
                         <?php if ($this->options->MoeICPRecordNumber): ?>
-                        <p><a href="https://icp.gov.moe/?keyword=<?php $this->options->MoeICPRecordNumber(); ?>" target="_blank">萌ICP备<?php $this->options->MoeICPRecordNumber(); ?>号</a></p>
+                        <p><a href="https://icp.gov.moe/?keyword=<?php echo rawurlencode((string) $this->options->MoeICPRecordNumber); ?>">萌ICP备<?php echo remiEscape($this->options->MoeICPRecordNumber); ?>号</a></p>
                         <?php endif; ?>
                         <?php if ($this->options->ICPRecordNumber): ?>
-                        <p><a href="https://beian.miit.gov.cn/" target="blank" ><?php $this->options->ICPRecordNumber(); ?></a></p>
+                        <p><a href="https://beian.miit.gov.cn/"><?php echo remiEscape($this->options->ICPRecordNumber); ?></a></p>
                         <?php endif; ?>
-                        <p>&copy; 2023-<?php echo date('Y'); ?> <a href="<?php $this->options->siteUrl(); ?>"><?php $this->options->title(); ?></a></p>
+                        <p>&copy; 2023-<?php echo date('Y'); ?> <a href="<?php echo remiEscape($this->options->siteUrl); ?>"><?php echo remiEscape($this->options->title); ?></a></p>
+                        <?php if ($this->options->notByAi === 'able'): ?>
+                            <?php $badgePath = trim((string) $this->options->notByAiBadge); ?>
+                            <?php if (preg_match('~\A(?:[a-z0-9_-][a-z0-9_.-]*/)*[a-z0-9_-][a-z0-9_.@-]*\.(?:svg|png)\z~i', $badgePath)): ?>
+                            <a class="not-by-ai-badge" href="https://notbyai.fyi/"><img src="<?php echo remiEscape(rtrim($this->options->siteUrl, '/') . '/' . $badgePath); ?>" alt="Not By AI" height="42" loading="lazy"></a>
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>
             <div class="meta-item meta-posts">
-                <h3 class="meta-title">📰 Recent Posts..</h3>
-                <?php getRecentPosts($this,8); ?>
+                <h2 class="meta-title">📰 Recent Posts..</h2>
+                <ul><?php getRecentPosts($this, 8); ?></ul>
             </div>
             <div class="meta-item meta-tags">
-                <h3 class="meta-title">🏷 Hot Tags..</h3>
-                <?php getHotTags($this,20); ?>
+                <h2 class="meta-title">🏷 Hot Tags..</h2>
+                <ul><?php getHotTags($this, 20); ?></ul>
+            </div>
         </div>
     </div>
 </footer>
-
-<?php if (($this->options->tableOfContents == 'able') && ($this->is('post'))): ?>
-<div id="directory-content" class="directory-content">
-    <nav class="toc js-toc"></nav>
-</div>
-<script src="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/tocbot/4.18.2/tocbot.min.js"></script>
-<?php endif; ?>
-<?php if(($this->is('single')) && ($this->allow('comment'))): ?>
-<script>
-(function () {
-    window.TypechoComment = {
-        dom : function (id) {
-            return document.getElementById(id);
-        },
-        create : function (tag, attr) {
-            var el = document.createElement(tag);
-            for (var key in attr) {
-                el.setAttribute(key, attr[key]);
-            }
-            return el;
-        },
-        reply : function (cid, coid) {
-            var comment = this.dom(cid), parent = comment.parentNode,
-                response = this.dom('<?php echo $this->respondId(); ?>'),
-                input = this.dom('comment-parent'),
-                form = 'form' == response.tagName ? response : response.getElementsByTagName('form')[0],
-                textarea = response.getElementsByTagName('textarea')[0];
-            if (null == input) {
-                input = this.create('input', {
-                    'type' : 'hidden',
-                    'name' : 'parent',
-                    'id'   : 'comment-parent'
-                });
-
-                form.appendChild(input);
-            }
-            input.setAttribute('value', coid);
-            if (null == this.dom('comment-form-place-holder')) {
-                var holder = this.create('div', {
-                    'id' : 'comment-form-place-holder'
-                });
-
-                response.parentNode.insertBefore(holder, response);
-            }
-            comment.appendChild(response);
-            this.dom('cancel-comment-reply-link').style.display = '';
-            if (null != textarea && 'text' == textarea.name) {
-                textarea.focus();
-            }
-            return false;
-        },
-        cancelReply : function () {
-            var response = this.dom('<?php echo $this->respondId(); ?>'),
-            holder = this.dom('comment-form-place-holder'),
-            input = this.dom('comment-parent');
-            if (null != input) {
-                input.parentNode.removeChild(input);
-            }
-            if (null == holder) {
-                return true;
-            }
-            this.dom('cancel-comment-reply-link').style.display = 'none';
-            holder.parentNode.insertBefore(response, holder);
-            return false;
-        }
-    };
-})();
-<?php if(!$this->user->hasLogin()): ?>
-function getCommentCookie(name){
-    var arr,reg=new RegExp("(^| )"+name+"=([^;]*)(;|$)");
-    if (arr=document.cookie.match(reg)) {
-        return unescape(decodeURI(arr[2]));
-    } else {
-        return null;
-    }
-}
-function addCommentInputValue(){
-    document.getElementById('author').value = getCommentCookie('<?php echo md5($this->request->getUrlPrefix()); ?>__typecho_remember_author');
-    document.getElementById('mail').value = getCommentCookie('<?php echo md5($this->request->getUrlPrefix()); ?>__typecho_remember_mail');
-    document.getElementById('url').value = getCommentCookie('<?php echo md5($this->request->getUrlPrefix()); ?>__typecho_remember_url');
-}
-addCommentInputValue();
-<?php endif; ?>
-</script>
-<?php endif; ?>
 <?php $this->footer(); ?>
-<script src="https://lf9-cdn-tos.bytecdntp.com/cdn/expire-1-M/headroom/0.12.0/headroom.min.js"></script>
-<?php if ($this->options->useHighline == 'able'): ?>
-<script src="https://lf9-cdn-tos.bytecdntp.com/cdn/expire-1-M/highlight.js/11.4.0/highlight.min.js"></script>
-<?php endif; ?>
-<?php if ($this->options->pjaxSet == 'able'): ?>
-<script src="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-1-M/instantclick/3.1.0/instantclick.min.js"></script>
-<?php endif; ?>
-<?php if ($this->options->fastClickSet == 'able'): ?>
-<script src="https://lf26-cdn-tos.bytecdntp.com/cdn/expire-1-M/fastclick/1.0.6/fastclick.min.js"></script>
-<?php endif; ?>
-<script>
-<?php if (($this->options->tableOfContents == 'able') && ($this->is('post'))): ?>
-var postDirectory = new Headroom(document.getElementById("directory-content"), {
-    tolerance: 0,
-    <?php if ($this->options->postshowthumb == 'able'): ?>
-    offset : 280,<?php else: ?>
-    offset : 90,<?php endif; ?>
-    classes: {
-        initial: "initial",
-        pinned: "pinned",
-        unpinned: "unpinned"
-    }
-});
-postDirectory.init();
-tocbot.init({
-    tocSelector: '.toc',
-    contentSelector: '.post-content',
-    headingSelector: 'h1, h2, h3, h4, h5',
-    collapseDepth: 2,
-    scrollSmooth: true,
-    scrollSmoothDuration: 600,
-    scrollSmoothOffset: -80,
-    headingsOffset: 80,
-});
-<?php endif; ?>
-<?php if($this->is('post')): ?>
-var postSharer = new Headroom(document.getElementById("post-bottom-bar"), {
-    tolerance: 0,
-    offset : 70,
-    classes: {
-        initial: "animated",
-        pinned: "pinned",
-        unpinned: "unpinned"
-    }
-});
-postSharer.init();
-<?php endif; ?>
-var header = new Headroom(document.getElementById("header"), {
-    tolerance: 0,
-    offset : 70,
-    classes: {
-      initial: "animated",
-      pinned: "slideDown",
-      unpinned: "slideUp"
-    }
-});
-header.init();
-<?php if (($this->options->pjaxSet == 'disable') && ($this->options->useHighline == 'able') && ($this->is('post'))): ?>
-hljs.highlightAll();
-<?php endif; ?>
-<?php if ($this->options->fastClickSet == 'able'): ?>
-if ('addEventListener' in document) {
-    document.addEventListener('DOMContentLoaded', function() {
-        FastClick.attach(document.body);
-    }, false);
-}
-<?php endif; ?>
-</script>
-<?php if ($this->options->useMathjax == 'able'): ?>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-    showProcessingMessages: false,
-    messageStyle: "none",
-    extensions: ["tex2jax.js"],
-    jax: ["input/TeX", "output/HTML-CSS"],
-    tex2jax: {
-        inlineMath: [ ['$','$'], ["\\(","\\)"] ],
-        displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
-        skipTags: ['script', 'noscript', 'style', 'textarea', 'pre','code','a'],
-        ignoreClass:"comment-content"
-    },
-    "HTML-CSS": {
-        availableFonts: ["STIX","TeX"],
-        showMathMenu: false
-    }
-});
-MathJax.Hub.Queue(["Typeset",MathJax.Hub]);
-</script>
-<script src="//cdn.bootcss.com/mathjax/2.7.0/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-<?php endif; ?>
-<?php if($this->options->GoogleAnalytics): ?>
-<?php $this->options->GoogleAnalytics(); ?>
-<?php endif; ?>
-<?php if ($this->options->pjaxSet == 'able'): ?>
-<script data-no-instant>
-InstantClick.on('change', function(isInitialLoad){
-    <?php if ($this->options->useHighline == 'able'): ?>
-    var blocks = document.querySelectorAll('pre code');
-    for (var i = 0; i < blocks.length; i++) {
-        hljs.highlightBlock(blocks[i]);
-    }
-    <?php endif; ?>
-
-    if (isInitialLoad === false) {
-    <?php if($this->options->GoogleAnalytics): ?>
-        if (typeof ga !== 'undefined') ga('send', 'pageview', location.pathname + location.search);
-    <?php endif; ?>
-    <?php if($this->options->useMathjax == 'able'): ?>
-        if (typeof MathJax !== 'undefined'){MathJax.Hub.Queue(["Typeset",MathJax.Hub]);}
-    <?php endif; ?>
-    }
-});
-InstantClick.init('mousedown');
-</script>
-<?php endif; ?>
+<?php if ($this->options->GoogleAnalytics) $this->options->GoogleAnalytics(); ?>
 </body>
 </html>
-<?php if ($this->options->htmlCompress == 'able'): $html_source = ob_get_contents(); ob_clean(); print compressHtml($html_source); ob_end_flush(); endif; ?>

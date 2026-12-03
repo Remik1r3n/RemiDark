@@ -1,11 +1,10 @@
 <?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; ?>
 <?php $this->need('header.php'); ?>
 
+<main id="main-content" tabindex="-1">
 <article class="main-content page-page">
 	<div class="post-header">
-		<div class="post-title" itemprop="name headline">
-			<?php $this->title() ?>
-		</div>
+		<h1 class="post-title"><?php echo remiEscape($this->title); ?></h1>
 		<div class="post-data">
 			<time datetime="<?php $this->date('c'); ?>" itemprop="datePublished"> <?php $this->date('Y/m/d'); ?></time>
 		</div>
@@ -15,6 +14,7 @@
 	</div>
 </article>
 
-<?php $this->need('comments.php'); ?>
+<?php if (!$this->hidden) $this->need('comments.php'); ?>
+</main>
 
 <?php $this->need('footer.php'); ?>
