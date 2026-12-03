@@ -2061,6 +2061,20 @@ textarea:-ms-input-placeholder {
     color: #777;
 }
 
+.comment-form .comment-turnstile-status {
+    margin: 10px 0;
+    font-size: 12px;
+    color: #777;
+}
+.comment-form .comment-turnstile-status[data-kind="ok"] { color: #3a9d6a; }
+.comment-form .comment-turnstile-status[data-kind="expired"] { color: #b8860b; }
+.comment-form .comment-turnstile-status[data-kind="error"] { color: #c75050; }
+
+.comment-form .submit:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
 .comment-form .form-control {
     font-size: 13px;
     display: block;
@@ -2810,7 +2824,7 @@ html { scroll-padding-top: 80px; }
 .article-toc ol { list-style: decimal; }
 .article-toc .toc-level-3, .article-toc .toc-level-4, .article-toc .toc-level-5, .article-toc .toc-level-6 { margin-inline-start: 1rem; }
 .related-articles a, .article-toc a { color: #a5cfff; text-decoration: underline; }
-[data-remi-turnstile] { max-width: 100%; overflow: auto; }
+[data-remi-turnstile] { max-width: 100%; min-height: 65px; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

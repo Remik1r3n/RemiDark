@@ -35,11 +35,23 @@
         }
     }
 
-    // Always present: the Turnstile script uses this name as its onload callback.
-    window.remiTurnstileReady = () => {};
-
+    // Turnstile 验证码：显式渲染，状态联动提交按钮
     const captcha = document.querySelector('[data-remi-turnstile]');
     const comments = document.getElementById('comments');
+    const submitBtn = document.getElementById('misubmit');
+    const statusEl = document.querySelector('.comment-turnstile-status');
+    const setStatus = (text, kind) => {
+        if (!statusEl) return;
+        statusEl.textContent = text;
+        statusEl.dataset.kind = kind || '';
+    };
+    const toggleSubmit = (enabled) => {
+        if (submitBtn) submitBtn.disabled = !enabled;
+    };
+
+    // api.js 的 onload 回调名；未启用 Turnstile 时也会安全空转
+    window.remiTurnstileReady = () => {};
+
     if (captcha && comments && captcha.dataset.sitekey) {
         let widgetId;
         const render = () => {
@@ -50,17 +62,36 @@
                     sitekey: captcha.dataset.sitekey,
                     action: 'comment',
                     theme: 'dark',
+                    callback: () => {
+                        setStatus('已通过验证', 'ok');
+                        toggleSubmit(true);
+                    },
+                    'expired-callback': () => {
+                        setStatus('验证已过期，请重新验证', 'expired');
+                        toggleSubmit(false);
+                    },
+                    'error-callback': () => {
+                        setStatus('验证码出错，请刷新页面重试', 'error');
+                        toggleSubmit(false);
+                        return true;
+                    },
                 });
             } catch (error) {
                 widgetId = undefined;
+                setStatus('验证码渲染失败，请刷新页面', 'error');
             }
         };
-        // Turnstile may already be loaded, or may arrive later via the onload callback.
         window.remiTurnstileReady = () => { if (widgetId === undefined) render(); };
         if (window.turnstile) window.remiTurnstileReady();
-        // Typecho moves the form for replies; moving it invalidates the challenge iframe.
+        // 回复时表单被移进评论内部，widget iframe 失效，需重新渲染
         new MutationObserver((records) => {
             if (records.some((record) => Array.from(record.addedNodes).some((node) => node.contains(captcha)))) render();
         }).observe(comments, { childList: true, subtree: true });
+        // 从 bfcache 恢复（如服务端错误页返回）时重置 widget，避免 token 已失效
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && widgetId !== undefined && window.turnstile) {
+                window.turnstile.reset(widgetId);
+            }
+        });
     }
 })();

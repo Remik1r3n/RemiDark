@@ -59,12 +59,13 @@ function threadedComments($comments, $options): void
             <p class="comment-notice">发表评论，即代表您授予我们必要的权限以处理和展示评论。评论一经发布无法撤回。<br>除垃圾评论、不合规的评论以外，所有评论都会在通过审核后被展示。<br>头像展示服务由 <a href="https://gravatar.com/" target="_blank" rel="nofollow noopener">Gravatar</a> 提供。</p>
             <?php if ($this->options->TurnstileSet === 'able'): ?>
             <div data-remi-turnstile data-sitekey="<?php echo remiEscape($this->options->TurnstileSiteKey); ?>"></div>
+            <p class="comment-turnstile-status" data-kind="" role="status" aria-live="polite">验证中…</p>
+            <p class="comment-turnstile-notice">本站评论受 Cloudflare Turnstile 人机验证保护。</p>
             <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=remiTurnstileReady&amp;render=explicit" defer></script>
-            <p class="comment-turnstile-notice">注意：本站评论受 Cloudflare Turnstile 保护。请通过验证后再提交评论。</p>
             <?php endif; ?>
             <div class="form-action-buttons">
                 <div class="cancel-comment-reply"><?php $comments->cancelReply('取消回复 Cancel'); ?></div>
-                <button type="submit" class="submit" id="misubmit"> ➤ </button>
+                <button type="submit" class="submit" id="misubmit"<?php if ($this->options->TurnstileSet === 'able'): ?> disabled<?php endif; ?>> ➤ </button>
             </div>
         </form>
     </div>

@@ -96,7 +96,7 @@ function themeConfig($form) {
         array('able' => _t('启用'),
             'disable' => _t('禁用'),
         ),
-        'disable', _t('启用 Cloudflare Turnstile 验证'), _t('启用后将在评论区开启 Turnstile 人机验证。'));
+        'disable', _t('启用 Cloudflare Turnstile 验证'), _t('启用后将在评论区开启 Turnstile 人机验证。需同时在下方填写 Site Key 与 Secret Key，配置不全时视为未启用。'));
     $form->addInput($TurnstileSet);
 
     $TurnstileSecret = new Typecho_Widget_Helper_Form_Element_Text('TurnstileSecret', NULL, NULL, _t('Cloudflare Turnstile Secret Key'), _t('输入 Cloudflare Turnstile 的 Secret Key。'));
@@ -375,43 +375,46 @@ function remiVerifyComment($comment, $archive)
         return $comment;
     }
 
-    $failure = '因 Cloudflare Turnstile 发生错误，导致评论失败。请检查验证码状态和网络连接，若问题无法解决，请联系管理员汇报此问题。<br>Comment failed due to an error with Cloudflare Turnstile. Please check the CAPTCHA status and your network connection. If the problem cannot be resolved, please contact the administrator to report this issue.';
-    $rejected = 'Cloudflare Turnstile 验证码保护机制未通过您的评论请求。请检查您是否“通过”了验证码检查，若问题无法解决，请联系管理员汇报此问题。<br>Cloudflare Turnstile protection did not pass your comment request. Please check if you have passed the CAPTCHA verification. If the problem cannot be resolved, please contact the administrator to report this issue.<br>Error codes: ';
+    // 配置不全（管理员选了启用但未填密钥）：不阻塞访客，按未启用放行
     $secret = trim((string) $options->TurnstileSecret);
-    if ($secret === '' || !trim((string) $options->TurnstileSiteKey) || !function_exists('curl_init')) {
-        throw new \Typecho\Widget\Exception(_t($failure), 503);
+    $siteKey = trim((string) $options->TurnstileSiteKey);
+    if ($secret === '' || $siteKey === '' || !function_exists('curl_init')) {
+        return $comment;
     }
+
     $token = $_POST['cf-turnstile-response'] ?? null;
     if (!is_string($token) || trim($token) === '' || strlen($token) > 2048) {
-        throw new \Typecho\Widget\Exception(_t($rejected) . 'missing-input-response', 403);
+        throw new \Typecho\Widget\Exception(_t('验证码校验失败：未收到有效验证令牌，请完成验证后重试。'), 403);
     }
 
     $curl = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
     if ($curl === false) {
-        throw new \Typecho\Widget\Exception(_t($failure), 503);
+        throw new \Typecho\Widget\Exception(_t('验证码服务暂时不可用，请稍后重试。'), 503);
     }
     curl_setopt_array($curl, [
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $token]),
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_TIMEOUT => 6,
+        CURLOPT_TIMEOUT => 5,
     ]);
     $body = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
     curl_close($curl);
     if ($body === false || $status !== 200) {
-        throw new \Typecho\Widget\Exception(_t($failure), 503);
+        throw new \Typecho\Widget\Exception(_t('验证码服务暂时不可用，请稍后重试。'), 503);
     }
     if (!remiTurnstileAccepted($status, $body)) {
-        $codes = json_decode($body, true)['error-codes'] ?? [];
-        if (is_array($codes)) {
-            $codes = array_filter($codes, static function ($code) {
-                return is_string($code) && preg_match('/\A[a-z0-9-]+\z/', $code);
+        // 错误码仅记日志，不暴露给访客
+        $result = json_decode($body, true);
+        $codes = is_array($result) ? ($result['error-codes'] ?? []) : [];
+        if (is_array($codes) && $codes) {
+            $clean = array_filter($codes, static function ($c) {
+                return is_string($c) && preg_match('/\A[a-z0-9-]+\z/', $c);
             });
+            if ($clean) error_log('[RemiDark Turnstile] rejected: ' . implode(', ', $clean));
         }
-        $detail = is_array($codes) && $codes ? implode(', ', $codes) : '';
-        throw new \Typecho\Widget\Exception($detail !== '' ? _t($rejected) . $detail : _t($failure), 403);
+        throw new \Typecho\Widget\Exception(_t('验证码校验未通过，请完成验证后重新提交评论。'), 403);
     }
     return $comment;
 }
