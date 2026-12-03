@@ -2090,10 +2090,14 @@ textarea:-ms-input-placeholder {
     border-radius: 0
 }
 
+.comment-form .input-group {
+    display: flex;
+    gap: 12px;
+}
+
 .comment-form .input-control {
-    float: left;
-    width: 33.3333%;
-    max-width: 206px;
+    flex: 1 1 0;
+    min-width: 0;
     border-bottom: 1px dashed #333;
     border-radius: 0
 }
@@ -2365,9 +2369,9 @@ textarea:-ms-input-placeholder {
         font-size: 18px;
     }
 
-    .comment-form .input-control {
-        width: 100%;
-        max-width: 100%
+    .comment-form .input-group {
+        flex-direction: column;
+        gap: 0
     }
 
     .post-header-thumb {

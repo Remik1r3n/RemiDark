@@ -48,7 +48,7 @@ function threadedComments($comments, $options): void
             <p class="comment-login-notice">ℹ️ 您已以 <a href="<?php echo remiEscape($this->options->profileUrl); ?>"><?php echo remiEscape($this->user->screenName); ?></a> 身份登录。想以游客身份留言？请<a href="<?php echo remiEscape($this->options->logoutUrl); ?>" title="Logout">点击登出</a>。</p>
             <?php endif; ?>
             <?php if (!$this->user->hasLogin()): ?>
-            <div class="input-group clearfix">
+            <div class="input-group">
                 <input type="text" id="author" name="author" maxlength="12" class="form-control input-control" autocomplete="nickname" aria-label="Name" placeholder="Name" value="<?php $this->remember('author'); ?>" required>
                 <input type="email" id="mail" name="mail" class="form-control input-control" autocomplete="email" aria-label="Email" placeholder="Email" value="<?php $this->remember('mail'); ?>"<?php if ($this->options->commentsRequireMail): ?> required<?php endif; ?>>
                 <input type="url" id="url" name="url" class="form-control input-control" autocomplete="url" aria-label="Website URL (optional)" placeholder="Website URL (optional)" value="<?php $this->remember('url'); ?>"<?php if ($this->options->commentsRequireURL): ?> required<?php endif; ?>>
