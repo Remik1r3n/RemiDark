@@ -2056,15 +2056,23 @@ textarea:-ms-input-placeholder {
     margin: 10px 0;
 }
 
+.comment-form .comment-turnstile {
+    margin: 10px 0;
+}
+
 .comment-form .comment-turnstile-notice {
     font-size: 12px;
     color: #777;
 }
 
 .comment-form .comment-turnstile-status {
-    margin: 10px 0;
+    margin: 6px 0 0;
     font-size: 12px;
+    line-height: 1.4;
     color: #777;
+}
+.comment-form .comment-turnstile-status:empty {
+    display: none;
 }
 .comment-form .comment-turnstile-status[data-kind="ok"] { color: #3a9d6a; }
 .comment-form .comment-turnstile-status[data-kind="expired"] { color: #b8860b; }
@@ -2073,6 +2081,16 @@ textarea:-ms-input-placeholder {
 .comment-form .submit:disabled {
     opacity: .5;
     cursor: not-allowed;
+}
+
+/* 回复时表单移入评论内部，柔和淡入；元素被插入 .comment-body 时自动播放。
+   初始 .respond 在 #comments 直属下，不匹配此选择器，故首屏不触发。 */
+@keyframes remiRespondAppear {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.comment-body .respond {
+    animation: remiRespondAppear .2s ease-out;
 }
 
 .comment-form .form-control {

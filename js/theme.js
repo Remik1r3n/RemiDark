@@ -58,6 +58,10 @@
             if (!window.turnstile) return;
             try {
                 if (widgetId !== undefined) window.turnstile.remove(widgetId);
+                // 重渲染（回复移动表单 / bfcache 恢复）时重置 UI，避免旧状态
+                // （"已通过"文字 + enabled 按钮）与新 widget 的验证中态错位
+                setStatus('', '');
+                toggleSubmit(false);
                 widgetId = window.turnstile.render(captcha, {
                     sitekey: captcha.dataset.sitekey,
                     action: 'comment',
@@ -93,5 +97,11 @@
                 window.turnstile.reset(widgetId);
             }
         });
+        // api.js 加载失败兜底：10 秒后 widget 仍未渲染则提示
+        setTimeout(() => {
+            if (widgetId === undefined && !window.turnstile) {
+                setStatus('验证码加载超时，请刷新页面重试', 'error');
+            }
+        }, 10000);
     }
 })();
