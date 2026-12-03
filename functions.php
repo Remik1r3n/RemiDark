@@ -364,8 +364,11 @@ function remiTurnstileAccepted(int $status, $body): bool
         return false;
     }
     $result = json_decode($body, true);
-    return is_array($result) && ($result['success'] ?? false) === true
-        && ($result['action'] ?? '') === 'comment';
+    // action 校验为纵深防御：Cloudflare 返回了 action 就必须匹配 'comment'，
+    // 未返回（测试 key 或 API 边缘情况）则放过，避免误拒合法评论
+    return is_array($result)
+        && ($result['success'] ?? false) === true
+        && (!isset($result['action']) || $result['action'] === 'comment');
 }
 
 function remiVerifyComment($comment, $archive)
