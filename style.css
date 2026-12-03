@@ -1997,7 +1997,8 @@ textarea:-ms-input-placeholder {
 }
 
 .comment-meta .comment-reply {
-    float: right
+    float: right;
+    transition: opacity 400ms
 }
 
 .comment-meta .comment-reply a {
@@ -2073,7 +2074,6 @@ textarea:-ms-input-placeholder {
     font-size: 12px;
     display: block;
     height: 28px;
-    margin-inline-start: auto;
     padding: 0 20px;
     -webkit-transition-duration: 400ms;
     transition-duration: 400ms;
@@ -2087,10 +2087,39 @@ textarea:-ms-input-placeholder {
 
 .comment-form .form-action-buttons {
     display: flex;
-    flex-direction: row-reverse;
+    justify-content: flex-end;
     align-items: center;
     gap: .75rem;
     margin: 0 0 10px;
+}
+
+.comment-form .cancel-comment-reply a {
+    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 16px;
+    -webkit-transition-duration: 400ms;
+    transition-duration: 400ms;
+    text-decoration: none;
+    color: #c0c0c0;
+    border: 1px solid #222;
+    border-radius: 30px;
+    background-color: #111
+}
+
+.comment-form .cancel-comment-reply a:hover,
+.comment-form .cancel-comment-reply a:focus,
+.comment-form .cancel-comment-reply a:active {
+    color: #066eac;
+    border: 1px solid #066eac;
+    outline-style: none;
+    background-color: #000
+}
+
+/* 回复某条评论时，表单被移动到该评论内部，缩进以体现从属关系 */
+.comment-body .respond .comment-form {
+    margin: 0 20px 12px;
 }
 
 .comment-form .submit:hover,

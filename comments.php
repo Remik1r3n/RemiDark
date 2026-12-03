@@ -63,8 +63,8 @@ function threadedComments($comments, $options): void
             <p><small>注意：本站评论受 Cloudflare Turnstile 保护。请通过验证后再提交评论。</small></p>
             <?php endif; ?>
             <div class="form-action-buttons">
+                <div class="cancel-comment-reply"><?php $comments->cancelReply('取消回复 Cancel'); ?></div>
                 <button type="submit" class="submit" id="misubmit"> ➤ </button>
-                <div class="cancel-comment-reply"><?php $comments->cancelReply('> 取消回复 Cancel Reply'); ?></div>
             </div>
         </form>
     </div>
