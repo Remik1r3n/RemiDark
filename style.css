@@ -147,14 +147,11 @@ a:first-child h6 {
 a {
     text-decoration: none;
     color: #c0c0c0;
-    outline: 0
 }
 
 a:active,
-a:focus,
 a:hover {
     color: #066eac;
-    outline: 0
 }
 
 ul,
@@ -759,13 +756,7 @@ textarea:-ms-input-placeholder {
 .site-search-toggle:hover,
 .site-search-link:hover,
 .site-search.is-open .site-search-toggle {
-    color: #77beff;
-}
-
-.site-search-toggle:focus-visible,
-.site-search-link:focus-visible {
-    outline: 2px solid #77beff;
-    outline-offset: 2px;
+    color: #fff;
 }
 
 .site-search-toggle .icon-search,
@@ -788,13 +779,17 @@ textarea:-ms-input-placeholder {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
-    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+    /* 关闭时延迟隐藏以保留淡出；visibility 不参与渐变，避免打开瞬间
+       面板仍为 hidden 导致 JS 里的 input.focus() 聚焦失败 */
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
 
 .site-search.is-open .site-search-panel {
     opacity: 1;
     visibility: visible;
     transform: none;
+    /* 打开时立即可见，输入框在同一帧即可聚焦 */
+    transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
 }
 
 /* 搜索表单：Header 面板与独立搜索页共用 */
@@ -820,7 +815,7 @@ textarea:-ms-input-placeholder {
 }
 
 .site-search-form input[type="search"]:focus {
-    border-color: #066eac;
+    border-color: #666;
 }
 
 .site-search-form input[type="search"]::placeholder {
@@ -849,10 +844,9 @@ textarea:-ms-input-placeholder {
     background: #0879bd;
 }
 
-.site-search-form button[type="submit"]:focus-visible,
+/* 输入框靠中性边框提亮反馈，无需额外外环；提交按钮沿用全局焦点环 */
 .site-search-form input[type="search"]:focus-visible {
-    outline: 2px solid #77beff;
-    outline-offset: 2px;
+    outline: none;
 }
 
 .main-content {
@@ -1338,7 +1332,6 @@ textarea:-ms-input-placeholder {
     color: #c0c0c0;
     border: 1px solid #333;
     border-radius: 3px;
-    outline: 0;
     background-color: #000
 }
 
@@ -1348,7 +1341,6 @@ textarea:-ms-input-placeholder {
     color: #fff;
     border: 1px solid #333;
     border-radius: 3px;
-    outline: 0;
     background-color: #222
 }
 
@@ -1402,7 +1394,6 @@ textarea:-ms-input-placeholder {
     color: #bbb;
     border: 1px solid #333;
     border-radius: 20px;
-    outline-style: none;
     background: #000
 }
 
@@ -2165,22 +2156,15 @@ textarea:-ms-input-placeholder {
     background: #000;
 }
 
-/* 评论表单控件已有自己的 :focus 反馈，关闭全局蓝色焦点环，
-   避免在极简黑底表单上出现刺眼的蓝色外框 */
-.comment-form .form-control:focus-visible,
-.comment-form .submit:focus-visible,
-.comment-form .cancel-comment-reply a:focus-visible {
-    outline: none !important;
-}
-
+/* 焦点反馈统一为中性下划线：普通输入框靠下边框提亮，无边框的 textarea
+   靠内阴影。全表单不用蓝色、不用 outline 外环。 */
 .comment-form .form-control:focus {
-    border-color: #066eac;
+    border-bottom-color: #999;
     outline: 0
 }
 
-/* textarea 无边框，用内阴影给出克制的焦点下划线反馈 */
 .comment-form textarea.form-control:focus {
-    box-shadow: inset 0 -1px 0 #066eac;
+    box-shadow: inset 0 -1px 0 #999;
 }
 
 .comment-form textarea.form-control {
@@ -2243,11 +2227,9 @@ textarea:-ms-input-placeholder {
 }
 
 .comment-form .cancel-comment-reply a:hover,
-.comment-form .cancel-comment-reply a:focus,
 .comment-form .cancel-comment-reply a:active {
     color: #066eac;
     border: 1px solid #066eac;
-    outline-style: none;
     background-color: #000
 }
 
@@ -2257,12 +2239,9 @@ textarea:-ms-input-placeholder {
 }
 
 .comment-form .submit:hover,
-.submit:focus,
-.submit:active,
-.submit:active:focus {
+.submit:active {
     color: #066eac;
     border: 1px solid #066eac;
-    outline-style: none;
     background-color: #000
 }
 
@@ -2795,8 +2774,10 @@ textarea:-ms-input-placeholder {
     }
 }
 
-body :focus-visible {
-    outline: 1px solid #066eac !important;
+/* 全站统一键盘焦点：中性灰白环，不使用蓝色。
+   去掉 !important 与 body 前缀，局部规则可正常覆盖。 */
+:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, .4);
     outline-offset: 2px;
 }
 

@@ -14,7 +14,11 @@
             toggle.setAttribute('aria-expanded', String(open));
             toggle.setAttribute('aria-label', open ? '关闭搜索' : '打开搜索');
             if (open) {
-                input.focus({ preventScroll: true });
+                // 面板刚从 visibility:hidden 切换，同一帧内元素尚不可聚焦；
+                // 等下一帧样式生效后再聚焦，避免焦点滞留在 toggle 按钮上。
+                requestAnimationFrame(() => {
+                    if (isOpen()) input.focus({ preventScroll: true });
+                });
             } else if (restoreFocus) {
                 toggle.focus();
             }
