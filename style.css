@@ -4,17 +4,6 @@
    RemiDark 2.0 — style.css
 
    结构：Tokens → Reset → Base → Layout → Components → States → Responsive → Motion
-
-   四条纪律（改动前请先读）：
-   1. 组件不直接给 <a> 写 color。常态色写 --link，hover 例外写 --link-hover。
-      链接颜色只有 a{} / a:is(:hover,:active){} 两个来源，不再有权重竞争。
-   2. 内容元素的 margin 只在 .post-content 内部统一给；页脚、表单、搜索页
-      默认零 margin，不再靠覆盖全局 p/ul 的 20px 补丁过日子。
-   3. 组件的基础定义只出现一次；响应式全部集中在文件末尾的 3 个断点里，
-      且优先通过容器变量覆写，不在断点里重复高权重复合选择器。
-   4. !important 只出现在「主题动态色块 .bg-*」和 reduced-motion 两处。
-   ============================================================================ */
-
 /* ─────────────────────────── 1. Tokens ─────────────────────────── */
 :root {
     color-scheme: dark;
