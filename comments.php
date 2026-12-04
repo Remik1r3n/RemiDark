@@ -38,7 +38,7 @@ function threadedComments($comments, $options): void
 </li>
 <?php } ?>
 
-<section id="comments" class="comment-container clearfix" aria-labelledby="comment-title">
+<section id="comments" class="comment-container" aria-labelledby="comment-title">
     <?php $this->comments()->to($comments); ?>
     <?php if ($this->allow('comment')): ?>
     <h4 class="response" id="comment-title">评论</h4>
@@ -76,7 +76,7 @@ function threadedComments($comments, $options): void
     <div class="comments-list-wrapper">
         <h3 class="comments-list-title"><?php $this->commentsNum(_t('暂无评论'), _t('1 条评论'), _t('%d 条评论')); ?></h3>
         <?php $comments->listComments(); ?>
-        <nav class="lists-navigator clearfix"><?php $comments->pageNav('⬅','➡', 2, '...'); ?></nav>
+        <nav class="lists-navigator"><?php $comments->pageNav('⬅','➡', 2, '...'); ?></nav>
     </div>
     <?php endif; ?>
     <?php if ($this->allow('comment')): ?>

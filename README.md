@@ -4,7 +4,7 @@ RemiDark 主题是基于 [Pinghsu](https://github.com/chakhsu/pinghsu) 的一款
 
 RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简约。同时，也做了很多反映我个人审美的更改。
 
-**当前版本**：`2.0-beta1`
+**当前版本**：`2.0-beta2`
 
 **注意**：本主题以*自用*为主，维护较少。
 
@@ -68,6 +68,18 @@ RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简�
 页脚徽章默认关闭。按 [Not By AI 使用条款](https://notbyai.fyi/license) 确认适用后，从 [官网](https://notbyai.fyi/) 下载徽章并上传到你的站点。在 Typecho 的主题外观设置中启用「显示 Not By AI 徽章」，并填写相对站点根目录的 SVG 或 PNG 路径，例如 `usr/uploads/not-by-ai.svg`。路径仅允许字母、数字、`_`、`-`、`.` 与 `/`，且不能包含 `..`。
 
 ## 更新日志
+
+### 2.0-beta2
+
+- **彻底重写 `style.css`**：按 Tokens / Reset / Base / Layout / Components / States / Responsive / Motion 分层；颜色与尺寸统一走 CSS 变量，grid/flex 全面取代 float，响应式收敛到 3 个断点，`!important` 仅保留主题动态色块与 `prefers-reduced-motion`。
+- 链接颜色改为 `--link` / `--link-hover` 单一契约：全站 hover 统一为 `#066EAC` 且不加下划线，组件不再直接给 `<a>` 写 `color`。
+- 键盘焦点环改为中性灰白，彻底移除反复出现的蓝色 focus 边框。
+- 重写全站搜索：顶栏按钮式下拉面板（点击展开、自动聚焦、Escape / 点击外部 / 焦点移出关闭），移动端固定定位；移除 Footer Search 与 `navbar-search` 遗留实现。
+- 重新设计搜索框与独立搜索页，移除「搜索本站」小标题。
+- 修复评论区：补回 `TypechoComment` 嵌套回复支持、Name/Email/URL 三栏等宽、登录提示与全局 margin 冲突、回复移动时的表单缩进。
+- 重写 Cloudflare Turnstile 前后端：显式渲染与状态机、回复移动重绘、bfcache 重置、加载中提示逻辑纠正、间距统一；后端配置不全时放行且不向访客暴露错误码。
+- 修复页脚三列缩进与多余空行、主页 Read 按钮、彩色卡片白字；清理 `clearfix` / `flinks` 等历史遗留。
+- AMOLED 深色设计与 `#066EAC` 强调色保持不变。
 
 ### 2.0-beta1
 

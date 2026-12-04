@@ -10,7 +10,7 @@ $socialLinks = [
 
 <footer id="footer" class="footer bg-white">
     <div class="footer-social">
-        <div class="footer-container clearfix">
+        <div class="footer-container">
             <div class="social-list">
                 <?php foreach ($socialLinks as [$label, $class, $url]): ?>
                     <?php if (($url = remiWebUrl($url, true)) !== ''): ?>
@@ -21,7 +21,7 @@ $socialLinks = [
         </div>
     </div>
     <div class="footer-meta">
-        <div class="footer-container clearfix">
+        <div class="footer-container">
             <div class="meta-item meta-copyright">
                 <div class="meta-copyright-info">
                     <a href="<?php echo remiEscape($this->options->siteUrl); ?>" class="info-logo"><?php echo remiEscape($this->options->title); ?></a>

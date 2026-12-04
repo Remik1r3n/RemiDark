@@ -4,14 +4,14 @@
  *
  * @package RemiDark Theme
  * @author Remik1r3n
- * @version 2.0-beta1
+ * @version 2.0-beta2
  * @link https://remiki.ren
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 $this->need('header.php');
 $three = $this->options->postListSwitch === 'threeList';
 ?>
-<main id="main-content" tabindex="-1" class="main-content index-page clearfix<?php echo $three ? '' : ' onelist-page'; ?>">
+<main id="main-content" tabindex="-1" class="main-content index-page <?php echo $three ? '' : ' onelist-page'; ?>">
     <div class="post-lists"><div class="post-lists-body">
         <?php $first = true; while ($this->next()):
             $color = remiPostColor($this);
@@ -25,7 +25,7 @@ $three = $this->options->postListSwitch === 'threeList';
                 <div class="item-slant reverse-slant <?php echo $color; ?>"></div><div class="item-slant"></div>
                 <div class="item-label">
                     <h2 class="item-title"><a href="<?php echo remiEscape($this->permalink); ?>"><?php echo remiEscape($this->title); ?></a></h2>
-                    <div class="item-meta clearfix">
+                    <div class="item-meta">
                         <time class="item-meta-date" datetime="<?php $this->date('c'); ?>"><?php $this->date('Y/m/d'); ?></time>
                         <div class="item-meta-ico bg-ico-<?php echo remiPostIcon($this); ?>" aria-hidden="true"></div>
                         <div class="item-meta-cat"><?php $this->category(''); ?></div>
@@ -49,6 +49,6 @@ $three = $this->options->postListSwitch === 'threeList';
         <?php endif; ?>
         <?php $first = false; endwhile; ?>
     </div></div>
-    <nav class="lists-navigator clearfix"><?php $this->pageNav('⬅','➡', 2, '...'); ?></nav>
+    <nav class="lists-navigator"><?php $this->pageNav('⬅','➡', 2, '...'); ?></nav>
 </main>
 <?php $this->need('footer.php'); ?>
