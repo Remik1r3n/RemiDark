@@ -57,14 +57,7 @@ function threadedComments($comments, $options): void
             <textarea name="text" id="textarea" class="form-control" aria-label="Your comment..." placeholder="Your comment..." required><?php echo remiEscape(\Typecho\Cookie::get('__typecho_remember_text')); ?></textarea>
             <?php \Typecho\Cookie::delete('__typecho_remember_text'); ?>
             <p class="comment-notice">发表评论，即代表您授予我们必要的权限以处理和展示评论。评论一经发布无法撤回。<br>除垃圾评论、不合规的评论以外，所有评论都会在通过审核后被展示。<br>头像展示服务由 <a href="https://gravatar.com/" target="_blank" rel="nofollow noopener">Gravatar</a> 提供。</p>
-            <?php if ($this->options->TurnstileSet === 'able' && trim((string)$this->options->TurnstileSiteKey)): ?>
-            <div class="comment-turnstile">
-                <div data-remi-turnstile data-sitekey="<?php echo remiEscape($this->options->TurnstileSiteKey); ?>"></div>
-                <p class="comment-turnstile-status" data-kind="" role="status" aria-live="polite">验证码加载中…</p>
-            </div>
-            <p class="comment-turnstile-notice">本站评论受 Cloudflare Turnstile 人机验证保护。</p>
-            <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=remiTurnstileReady&amp;render=explicit" defer></script>
-            <?php endif; ?>
+            <?php \Typecho\Plugin::factory('RemiTurnstile')->commentForm(); ?>
             <div class="form-action-buttons">
                 <div class="cancel-comment-reply"><?php $comments->cancelReply('取消回复 Cancel'); ?></div>
                 <button type="submit" class="submit" id="misubmit"> ➤ </button>
@@ -82,6 +75,25 @@ function threadedComments($comments, $options): void
     <?php if ($this->allow('comment')): ?>
     <script>
     (function () {
+        function moveResponse(response, parent, before) {
+            if (response.parentNode === parent && response.nextSibling === before) return;
+
+            var preserved = false;
+            if (typeof parent.moveBefore === 'function') {
+                try {
+                    parent.moveBefore(response, before);
+                    preserved = true;
+                } catch (error) {
+                    // 某些节点组合仍需使用普通 DOM 移动。
+                }
+            }
+            if (!preserved) parent.insertBefore(response, before);
+            response.dispatchEvent(new CustomEvent('remi:comment-form-moved', {
+                bubbles: true,
+                detail: { preserved: preserved }
+            }));
+        }
+
         // 评论回复 / 取消回复所需的核心脚本。Typecho 的 reply() 与 cancelReply() 输出的
         // onclick 依赖此全局对象，缺失时嵌套回复将不可用。
         window.TypechoComment = {
@@ -106,7 +118,7 @@ function threadedComments($comments, $options): void
                     var holder = this.create('div', { 'id': 'comment-form-place-holder' });
                     response.parentNode.insertBefore(holder, response);
                 }
-                comment.appendChild(response);
+                moveResponse(response, comment, null);
                 this.dom('cancel-comment-reply-link').style.display = '';
                 if (null != textarea && 'text' == textarea.name) { textarea.focus(); }
                 return false;
@@ -118,7 +130,7 @@ function threadedComments($comments, $options): void
                 if (null != input) { input.parentNode.removeChild(input); }
                 if (null == holder) { return true; }
                 this.dom('cancel-comment-reply-link').style.display = 'none';
-                holder.parentNode.insertBefore(response, holder);
+                moveResponse(response, holder.parentNode, holder);
                 return false;
             }
         };

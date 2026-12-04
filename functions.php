@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  * 主题版本。改动 CSS / JS 后请同步更新 index.php 的文件头注释和 README 的更新日志，
  * 该值同时作为静态资源的缓存 bust 参数，避免升级后浏览器继续使用旧缓存。
  */
-define('REMIDARK_VERSION', '2.0-beta4');
+define('REMIDARK_VERSION', '2.0-beta5');
 
 /** 生成带版本号的静态资源 URL。 */
 function remiThemeAsset($path): string
@@ -92,18 +92,12 @@ function themeConfig($form) {
     $default_thumb = new Typecho_Widget_Helper_Form_Element_Text('default_thumb', NULL, '', _t('默认缩略图'),_t('当文章无图片时显示的默认缩略图 URL。'));
     $form->addInput($default_thumb->addRule('xssCheck', _t('请不要在链接中使用特殊字符')));
 
-    $TurnstileSet = new Typecho_Widget_Helper_Form_Element_Radio('TurnstileSet',
+    $useRemiTurnstile = new Typecho_Widget_Helper_Form_Element_Radio('TurnstileSet',
         array('able' => _t('启用'),
             'disable' => _t('禁用'),
         ),
-        'disable', _t('启用 Cloudflare Turnstile 验证'), _t('启用后将在评论区开启 Turnstile 人机验证。需同时在下方填写 Site Key 与 Secret Key，配置不全时视为未启用。'));
-    $form->addInput($TurnstileSet);
-
-    $TurnstileSecret = new Typecho_Widget_Helper_Form_Element_Text('TurnstileSecret', NULL, NULL, _t('Cloudflare Turnstile Secret Key'), _t('输入 Cloudflare Turnstile 的 Secret Key。'));
-    $form->addInput($TurnstileSecret);
-
-    $TurnstileSiteKey = new Typecho_Widget_Helper_Form_Element_Text('TurnstileSiteKey', NULL, NULL, _t('Cloudflare Turnstile Site Key'), _t('输入 Cloudflare Turnstile 的 Site Key。'));
-    $form->addInput($TurnstileSiteKey);
+        'disable', _t('使用 Remi Turnstile'), _t('保护评论区。请先启用 Remi Turnstile 插件，并在插件设置中填写 Site Key 和 Secret Key。'));
+    $form->addInput($useRemiTurnstile);
 
     $ICPRecordNumber = new Typecho_Widget_Helper_Form_Element_Text('ICPRecordNumber', NULL, '', _t('ICP 备案号'),_t('输入 ICP 备案号，例如：粤ICP备XXXXXXX号。'));
     $form->addInput($ICPRecordNumber->addRule('xssCheck', _t('请不要在链接中使用特殊字符')));
@@ -357,69 +351,3 @@ function thePrev($widget, $default = NULL){
         echo $default;
     }
 }
-
-function remiTurnstileAccepted(int $status, $body): bool
-{
-    if ($status !== 200 || !is_string($body)) {
-        return false;
-    }
-    $result = json_decode($body, true);
-    // action 校验为纵深防御：Cloudflare 返回了 action 就必须匹配 'comment'，
-    // 未返回（测试 key 或 API 边缘情况）则放过，避免误拒合法评论
-    return is_array($result)
-        && ($result['success'] ?? false) === true
-        && (!isset($result['action']) || $result['action'] === 'comment');
-}
-
-function remiVerifyComment($comment, $archive)
-{
-    $options = Helper::options();
-    if ($options->TurnstileSet !== 'able') {
-        return $comment;
-    }
-
-    // 配置不全（管理员选了启用但未填密钥）：不阻塞访客，按未启用放行
-    $secret = trim((string) $options->TurnstileSecret);
-    $siteKey = trim((string) $options->TurnstileSiteKey);
-    if ($secret === '' || $siteKey === '' || !function_exists('curl_init')) {
-        return $comment;
-    }
-
-    $token = $_POST['cf-turnstile-response'] ?? null;
-    if (!is_string($token) || trim($token) === '' || strlen($token) > 2048) {
-        throw new \Typecho\Widget\Exception(_t('验证码校验失败：未收到有效验证令牌，请完成验证后重试。'), 403);
-    }
-
-    $curl = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
-    if ($curl === false) {
-        throw new \Typecho\Widget\Exception(_t('验证码服务暂时不可用，请稍后重试。'), 503);
-    }
-    curl_setopt_array($curl, [
-        CURLOPT_POST => true,
-        CURLOPT_POSTFIELDS => http_build_query(['secret' => $secret, 'response' => $token]),
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_CONNECTTIMEOUT => 3,
-        CURLOPT_TIMEOUT => 5,
-    ]);
-    $body = curl_exec($curl);
-    $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-    curl_close($curl);
-    if ($body === false || $status !== 200) {
-        throw new \Typecho\Widget\Exception(_t('验证码服务暂时不可用，请稍后重试。'), 503);
-    }
-    if (!remiTurnstileAccepted($status, $body)) {
-        // 错误码仅记日志，不暴露给访客
-        $result = json_decode($body, true);
-        $codes = is_array($result) ? ($result['error-codes'] ?? []) : [];
-        if (is_array($codes) && $codes) {
-            $clean = array_filter($codes, static function ($c) {
-                return is_string($c) && preg_match('/\A[a-z0-9-]+\z/', $c);
-            });
-            if ($clean) error_log('[RemiDark Turnstile] rejected: ' . implode(', ', $clean));
-        }
-        throw new \Typecho\Widget\Exception(_t('验证码校验未通过，请完成验证后重新提交评论。'), 403);
-    }
-    return $comment;
-}
-
-\Typecho\Plugin::factory(\Widget\Feedback::class)->comment = 'remiVerifyComment';

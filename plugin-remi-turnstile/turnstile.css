@@ -1,0 +1,46 @@
+.remi-turnstile {
+    margin: 12px 0 0;
+}
+
+.remi-turnstile-widget {
+    max-width: 100%;
+    min-height: 65px;
+    overflow-x: auto;
+}
+
+.remi-turnstile-widget[data-size="compact"] {
+    min-height: 120px;
+}
+
+.remi-turnstile .remi-turnstile-status,
+.remi-turnstile .remi-turnstile-notice {
+    margin: 8px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-muted, inherit);
+}
+
+.remi-turnstile .remi-turnstile-status:empty {
+    position: absolute;
+    margin: 0;
+}
+
+.remi-turnstile .remi-turnstile-status[data-kind="expired"] {
+    color: #b8860b;
+}
+
+.remi-turnstile .remi-turnstile-status[data-kind="error"] {
+    color: #c75050;
+}
+
+.remi-turnstile-retry:not([hidden]) {
+    margin-top: 6px;
+    padding: 4px 8px;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
