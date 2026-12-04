@@ -144,9 +144,18 @@ a {
     color: #c0c0c0;
 }
 
-a:active,
-a:hover {
+a:active {
     color: #066eac;
+}
+
+/* 全站链接 hover 契约：纯文本链接悬停时统一变 #066eac，不出现下划线。
+   组件里大量 ".xxx a { color: ... }" 静态色规则权重高于 a:hover，
+   过去导致部分链接 hover 不变色；这里把 hover 颜色收敛成唯一来源。
+   彩底/反色按钮在各自规则里用 !important 保留白字。
+   键盘焦点环由 :focus-visible 独立管理，保持中性，与此处无关。 */
+a[href]:hover {
+    color: #066eac !important;
+    text-decoration: none !important;
 }
 
 ul,
@@ -712,10 +721,10 @@ textarea:-ms-input-placeholder {
     font-size: .85rem;
 }
 
-.page-404-home:hover,
+.page-404-home[href]:hover,
 .page-404-home:focus {
     border-color: currentColor;
-    color: #fff;
+    color: #fff !important;
 }
 
 .page-404-home:focus-visible {
@@ -1100,14 +1109,10 @@ textarea:-ms-input-placeholder {
     background-color: #0a0a0a
 }
 
+/* 正文链接与正文同色，保留一条极淡的常驻底线用于辨识；
+   hover 只变文字颜色，不再出现/变色下划线（与全站契约一致）。 */
 .post-content p a {
-    color: #c0c0c0;
-    border-bottom: 1px solid #444
-}
-
-.post-content p a:hover {
-    color: #066eac;
-    border-bottom: 1px solid #066eac
+    border-bottom: 1px solid #333
 }
 
 .post-content img {
@@ -1344,54 +1349,6 @@ textarea:-ms-input-placeholder {
     transform: scale(1.03)
 }
 
-.post-list-item-container .item-label.bg-blue .item-title a {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-purple .item-title a {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-green .item-title a {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-yellow .item-title a {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-red .item-title a {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-orange .item-title a {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-blue .item-meta .item-meta-date {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-purple .item-meta .item-meta-date {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-green .item-meta .item-meta-date {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-yellow .item-meta .item-meta-date {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-red .item-meta .item-meta-date {
-    color: #fff
-}
-
-.post-list-item-container .item-label.bg-orange .item-meta .item-meta-date {
-    color: #fff
-}
-
 /* 搜索独立页：与 Header 面板同一套表单语言，只放大尺寸与留白 */
 .search-page {
     max-width: 680px;
@@ -1495,10 +1452,6 @@ textarea:-ms-input-placeholder {
     color: #999
 }
 
-.lists-navigator ol li a:hover {
-    color: #066eac
-}
-
 .lists-navigator ol li.current a {
     color: #066eac
 }
@@ -1509,10 +1462,6 @@ textarea:-ms-input-placeholder {
 
 #comments .page-navigator a {
     color: #999
-}
-
-#comments .page-navigator a:hover {
-    color: #066eac
 }
 
 #comments .lists-navigator ol {
@@ -1952,10 +1901,6 @@ textarea:-ms-input-placeholder {
     color: #999
 }
 
-.footer-meta .meta-posts li a:hover {
-    color: #066eac
-}
-
 .footer-meta .meta-tags li {
     font-size: 13px;
     line-height: 25px;
@@ -1966,10 +1911,6 @@ textarea:-ms-input-placeholder {
 
 .footer-meta .meta-tags li a {
     color: #999
-}
-
-.footer-meta .meta-tags li a:hover {
-    color: #066eac
 }
 
 @media(max-width:1000px) {
@@ -2305,11 +2246,6 @@ html { scroll-padding-top: 80px; }
 .site-menu a[aria-current] {
     color: #066eac;
 }
-.site-menu a:hover,
-.site-menu a[aria-current] {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
 .site-menu a:focus-visible { outline-offset: -2px; }
 .post-list-item-container img.item-thumb,
 .post-onelist-item-container img.onelist-item-thumb {
@@ -2357,16 +2293,19 @@ html { scroll-padding-top: 80px; }
 .article-share .share-x { background-color: #040404; border-color: #333; }
 .article-share .share-weibo { background-color: #db4437; }
 .article-share .share-qrcode { background-color: #4caf50; }
-.article-share a:hover { background-color: #111; }
+/* 彩底分享按钮保留白字：提高权重盖过全局 hover 契约 */
+.article-share a[href]:hover,
+.article-share a[href]:active {
+    color: #fff !important;
+    background-color: #111;
+}
 .article-jump a { padding: .25rem .35rem; color: inherit; }
-.article-jump a:hover { color: #066eac; }
 .related-articles { max-width: 800px; padding: .5rem 25px 1rem; }
 .article-toc:not([hidden]) { padding: .75rem 1rem; border: 1px solid #333; }
 .article-toc ol, .related-articles ul { padding-inline-start: 1.5rem; }
 .article-toc ol { list-style: decimal; }
 .article-toc .toc-level-3, .article-toc .toc-level-4, .article-toc .toc-level-5, .article-toc .toc-level-6 { margin-inline-start: 1rem; }
-.related-articles a, .article-toc a { color: #a5cfff; text-decoration: underline; }
-.related-articles a:hover, .article-toc a:hover { color: #066eac; }
+/* 相关文章 / 目录链接的 hover 由顶部全局契约接管，不再单独设色或加下划线 */
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
