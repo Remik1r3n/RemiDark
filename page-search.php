@@ -11,7 +11,6 @@ $this->need('header.php');
 <main id="main-content" tabindex="-1" class="main-content page-page">
     <div class="search-page">
         <?php if (!$this->hidden): ?>
-        <p class="site-search-label">搜索本站 <span>Search</span></p>
         <form class="site-search-form" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search">
             <label class="sr-only" for="page-search-input">搜索关键词</label>
             <input type="search" id="page-search-input" name="s" placeholder="输入关键词…" maxlength="50" autocomplete="off" required autofocus>

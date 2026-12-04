@@ -50,7 +50,6 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
                 <i class="icon-search" aria-hidden="true"></i>
             </button>
             <div class="site-search-panel" id="site-search-panel">
-                <p class="site-search-label">搜索本站 <span>Search</span></p>
                 <form class="site-search-form" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search">
                     <label class="sr-only" for="site-search-input">搜索关键词</label>
                     <input type="search" id="site-search-input" name="s" placeholder="输入关键词…" maxlength="50" autocomplete="off" required>

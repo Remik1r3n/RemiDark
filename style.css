@@ -556,7 +556,7 @@ textarea:-ms-input-placeholder {
 .site-search-toggle:hover,
 .site-search-link:hover,
 .site-search.is-open .site-search-toggle {
-    color: #fff;
+    color: #066eac;
 }
 
 .site-search-toggle .icon-search,
@@ -571,7 +571,7 @@ textarea:-ms-input-placeholder {
     right: 0;
     z-index: 20;
     width: min(380px, calc(100vw - 2rem));
-    padding: 20px 22px 18px;
+    padding: 14px 22px 12px;
     background: #080808;
     border: 1px solid #222;
     border-radius: 2px;
@@ -595,19 +595,6 @@ textarea:-ms-input-placeholder {
 /* 搜索表单：Header 面板与独立搜索页共用。
    用一条贯穿输入框与按钮的下划线替代"圆角框 + 实心色块按钮"的模板感，
    焦点时底线提亮，与评论表单的中性反馈语言一致。 */
-.site-search-label {
-    margin: 0 0 14px;
-    font-size: 11px;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    color: #666;
-}
-
-.site-search-label span {
-    letter-spacing: .1em;
-    opacity: .65;
-}
-
 .site-search-form {
     display: flex;
     align-items: stretch;
@@ -663,7 +650,7 @@ textarea:-ms-input-placeholder {
 }
 
 .site-search-form button[type="submit"]:hover {
-    color: #fff;
+    color: #066eac;
     transform: translateX(2px);
 }
 
@@ -1413,13 +1400,6 @@ textarea:-ms-input-placeholder {
     text-align: center;
 }
 
-/* 小标题与表单同宽、左缘对齐，避免居中的标题对上左对齐的输入框 */
-.search-page .site-search-label {
-    max-width: 560px;
-    margin: 0 auto 18px;
-    text-align: left;
-}
-
 .search-page .site-search-form {
     max-width: 560px;
     margin: 0 auto 44px;
@@ -1468,8 +1448,8 @@ textarea:-ms-input-placeholder {
 }
 
 .search-page .search-tag:hover {
-    border-color: #666;
-    color: #e0e0e0;
+    border-color: #066eac;
+    color: #066eac;
 }
 
 .search-page .search-tag-count {
@@ -1481,7 +1461,7 @@ textarea:-ms-input-placeholder {
 }
 
 .search-page .search-tag:hover .search-tag-count {
-    color: #bbb;
+    color: #066eac;
 }
 
 .search-page .search-empty {
@@ -2319,7 +2299,17 @@ html { scroll-padding-top: 80px; }
     padding: .6rem;
     color: #ddd;
 }
-.site-menu a:hover, .site-menu a[aria-current] { color: #77beff; text-decoration: underline; }
+/* 顶栏高亮统一用主题强调色 #066eac；键盘焦点环仍保持中性，不在此列 */
+.header .navbar-logo:hover,
+.site-menu a:hover,
+.site-menu a[aria-current] {
+    color: #066eac;
+}
+.site-menu a:hover,
+.site-menu a[aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
 .site-menu a:focus-visible { outline-offset: -2px; }
 .post-list-item-container img.item-thumb,
 .post-onelist-item-container img.onelist-item-thumb {
@@ -2376,6 +2366,7 @@ html { scroll-padding-top: 80px; }
 .article-toc ol { list-style: decimal; }
 .article-toc .toc-level-3, .article-toc .toc-level-4, .article-toc .toc-level-5, .article-toc .toc-level-6 { margin-inline-start: 1rem; }
 .related-articles a, .article-toc a { color: #a5cfff; text-decoration: underline; }
+.related-articles a:hover, .article-toc a:hover { color: #066eac; }
 
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
