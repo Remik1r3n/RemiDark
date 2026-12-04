@@ -4,7 +4,7 @@
  *
  * @package RemiDark Theme
  * @author Remik1r3n
- * @version 2.0-beta3
+ * @version 2.0-beta4
  * @link https://remiki.ren
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;

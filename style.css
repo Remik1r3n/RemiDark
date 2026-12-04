@@ -71,7 +71,7 @@
 }
 
 html {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 80px;
     background: var(--bg);
@@ -855,13 +855,58 @@ table tr:hover { background: var(--surface-3); }
 
 .related-articles ul { padding-left: 1.5rem; }
 
-.article-toc:not([hidden]) {
-    padding: .75rem 1rem;
-    border: 1px solid var(--line-strong);
+.article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--article-max) minmax(0, 1fr);
 }
 
-.article-toc ol { list-style: decimal; padding-left: 1.5rem; }
-.article-toc :is(.toc-level-3, .toc-level-4, .toc-level-5, .toc-level-6) { margin-inline-start: 1rem; }
+.article-layout > .article-inner {
+    grid-column: 2;
+    width: 100%;
+}
+
+.article-toc {
+    grid-column: 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
+    max-width: 240px;
+    max-height: calc(100vh - var(--header-h) - 48px);
+    margin: 30px 20px 20px 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+}
+
+.article-toc ol {
+    list-style: none;
+    border-left: 1px solid var(--line);
+}
+
+.article-toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 4px 0 4px 12px;
+    border-left: 2px solid transparent;
+    --link: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    transition: color var(--ease), border-color var(--ease);
+}
+
+.article-toc a[aria-current="location"] {
+    --link: var(--accent);
+    border-left-color: var(--accent);
+}
+
+.article-toc a:focus-visible { outline-offset: -2px; }
+
+.article-toc .toc-depth-1 a { padding-left: 22px; }
+.article-toc .toc-depth-2 a { padding-left: 32px; }
+.article-toc .toc-depth-3 a { padding-left: 42px; }
 
 .common-page .common-title {
     position: relative;
@@ -1300,8 +1345,13 @@ table tr:hover { background: var(--surface-3); }
 .bg-ico-lock { --ico-y: -360px; }
 
 /* ─────────────────────────── 6. Responsive ───────────────────────────
-   只保留 3 个断点；所有响应式规则集中在这里，避免后面的规则反过来
+   只保留 4 个断点；所有响应式规则集中在这里，避免后面的规则反过来
    覆盖媒体查询（旧版 650px 的 display:none 就是这样失效的）。 */
+@media (max-width: 1200px) {
+    .article-layout { display: block; }
+    .article-toc { display: none; }
+}
+
 @media (max-width: 1000px) {
     :root { --hero-h: 230px; }
 }

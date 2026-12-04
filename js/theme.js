@@ -47,7 +47,9 @@
     if (toc && content) {
         const list = toc.querySelector('ol');
         const usedIds = new Set(Array.from(document.querySelectorAll('[id]'), (element) => element.id));
+        const entries = [];
         let index = 0;
+        let minLevel = 6;
         for (const heading of content.querySelectorAll('h2, h3, h4, h5, h6')) {
             const title = heading.textContent.trim();
             if (!title) continue;
@@ -56,17 +58,60 @@
                 heading.id = `section-${index}`;
                 usedIds.add(heading.id);
             }
-            const item = document.createElement('li');
-            item.className = `toc-level-${heading.tagName.slice(1)}`;
-            const link = document.createElement('a');
-            link.href = `#${encodeURIComponent(heading.id)}`;
-            link.textContent = title;
-            item.append(link);
-            list.append(item);
+            const level = Number(heading.tagName.slice(1));
+            if (level < minLevel) minLevel = level;
+            entries.push({ heading, title, level });
         }
-        toc.hidden = !list.children.length;
-        if (/^#section-\d+$/.test(location.hash)) {
-            document.getElementById(location.hash.slice(1))?.scrollIntoView();
+        if (entries.length) {
+            for (const entry of entries) {
+                const item = document.createElement('li');
+                item.className = `toc-depth-${Math.min(entry.level - minLevel, 3)}`;
+                const link = document.createElement('a');
+                link.href = `#${encodeURIComponent(entry.heading.id)}`;
+                link.textContent = entry.title;
+                item.append(link);
+                list.append(item);
+                entry.link = link;
+            }
+            toc.hidden = false;
+            if (/^#section-\d+$/.test(location.hash)) {
+                document.getElementById(location.hash.slice(1))?.scrollIntoView();
+            }
+
+            let activeLink = null;
+            let rafId = 0;
+            const updateActive = () => {
+                rafId = 0;
+                if (!toc.getClientRects().length) return;
+                let current = entries[0];
+                for (const entry of entries) {
+                    if (entry.heading.getBoundingClientRect().top <= 100) {
+                        current = entry;
+                    } else {
+                        break;
+                    }
+                }
+                if (current.link === activeLink) return;
+                if (activeLink) activeLink.removeAttribute('aria-current');
+                activeLink = current.link;
+                activeLink.setAttribute('aria-current', 'location');
+                if (toc.scrollHeight > toc.clientHeight) {
+                    const tocRect = toc.getBoundingClientRect();
+                    const linkRect = activeLink.getBoundingClientRect();
+                    if (linkRect.top < tocRect.top) {
+                        toc.scrollTop += linkRect.top - tocRect.top;
+                    } else if (linkRect.bottom > tocRect.bottom) {
+                        toc.scrollTop += linkRect.bottom - tocRect.bottom;
+                    }
+                }
+            };
+            const scheduleUpdate = () => {
+                if (!rafId) rafId = requestAnimationFrame(updateActive);
+            };
+            updateActive();
+            window.addEventListener('scroll', scheduleUpdate, { passive: true });
+            window.addEventListener('resize', scheduleUpdate, { passive: true });
+            window.addEventListener('hashchange', scheduleUpdate);
         }
     }
 

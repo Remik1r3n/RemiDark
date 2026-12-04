@@ -20,24 +20,26 @@ $share = ['url' => html_entity_decode($this->permalink, ENT_QUOTES | ENT_HTML5, 
                 </div>
             </div>
         </header>
-        <div class="main-content post-page article-inner">
+        <div class="article-layout">
+            <div class="main-content post-page article-inner">
+                <div id="post-content" class="post-content" itemprop="articleBody"><?php parseContent($this); ?></div>
+                <?php if (!$this->hidden): ?>
+                <p class="post-info">本站文章除注明转载/出处外，<br>均为本站原创或翻译，<br>并在 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="external nofollow noopener">知识共享署名 4.0</a> 国际许可协议下提供。<br>若有相关的疑问或质疑，请留下评论<?php if ($contact !== ''): ?>，或<a href="<?php echo remiEscape($contact); ?>">联系我</a><?php endif; ?>。</p>
+                <nav class="article-actions">
+                    <div class="article-share">
+                        <span>🔁 Share</span>
+                        <a class="share-x" href="https://twitter.com/intent/tweet?<?php echo remiEscape(http_build_query($share, '', '&', PHP_QUERY_RFC3986)); ?>" target="_blank" rel="nofollow noopener" title="<?php echo remiEscape($this->title); ?>">Twitter (X)</a>
+                        <a class="share-weibo" href="https://service.weibo.com/share/share.php?<?php echo remiEscape(http_build_query(['url' => $share['url'], 'title' => $share['text']], '', '&', PHP_QUERY_RFC3986)); ?>" target="_blank" rel="nofollow noopener" title="<?php echo remiEscape($this->title); ?>">Weibo</a>
+                        <a class="share-qrcode" href="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=<?php echo rawurlencode($share['url']); ?>" target="_blank" rel="nofollow noopener">QR Code</a>
+                    </div>
+                    <div class="article-jump">
+                        <?php theNext($this); thePrev($this); ?>
+                    </div>
+                </nav>
+                <?php endif; ?>
+            </div>
             <?php if (!$this->hidden && $this->options->tableOfContents === 'able'): ?>
-            <nav class="article-toc" hidden><ol></ol></nav>
-            <?php endif; ?>
-            <div id="post-content" class="post-content" itemprop="articleBody"><?php parseContent($this); ?></div>
-            <?php if (!$this->hidden): ?>
-            <p class="post-info">本站文章除注明转载/出处外，<br>均为本站原创或翻译，<br>并在 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="external nofollow noopener">知识共享署名 4.0</a> 国际许可协议下提供。<br>若有相关的疑问或质疑，请留下评论<?php if ($contact !== ''): ?>，或<a href="<?php echo remiEscape($contact); ?>">联系我</a><?php endif; ?>。</p>
-            <nav class="article-actions">
-                <div class="article-share">
-                    <span>🔁 Share</span>
-                    <a class="share-x" href="https://twitter.com/intent/tweet?<?php echo remiEscape(http_build_query($share, '', '&', PHP_QUERY_RFC3986)); ?>" target="_blank" rel="nofollow noopener" title="<?php echo remiEscape($this->title); ?>">Twitter (X)</a>
-                    <a class="share-weibo" href="https://service.weibo.com/share/share.php?<?php echo remiEscape(http_build_query(['url' => $share['url'], 'title' => $share['text']], '', '&', PHP_QUERY_RFC3986)); ?>" target="_blank" rel="nofollow noopener" title="<?php echo remiEscape($this->title); ?>">Weibo</a>
-                    <a class="share-qrcode" href="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=<?php echo rawurlencode($share['url']); ?>" target="_blank" rel="nofollow noopener">QR Code</a>
-                </div>
-                <div class="article-jump">
-                    <?php theNext($this); thePrev($this); ?>
-                </div>
-            </nav>
+            <nav class="article-toc" aria-label="文章目录" hidden><ol></ol></nav>
             <?php endif; ?>
         </div>
     </article>

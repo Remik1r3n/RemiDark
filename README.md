@@ -4,7 +4,7 @@ RemiDark 主题是基于 [Pinghsu](https://github.com/chakhsu/pinghsu) 的一款
 
 RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简约。同时，也做了很多反映我个人审美的更改。
 
-**当前版本**：`2.0-beta3`
+**当前版本**：`2.0-beta4`
 
 **注意**：本主题以*自用*为主，维护较少。
 
@@ -21,7 +21,7 @@ RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简�
 
 1. 将本目录重命名为 `RemiDark`，上传到 Typecho 的 `usr/themes/`。
 2. 在后台「控制台 → 外观」中启用主题，再进入「设置外观」按需配置。
-3. 如果启用了代码高亮、MathJax 或文章目录，请确认站点可以访问 CDN 并刷新一次浏览器缓存。
+3. 如果启用了代码高亮或 MathJax，请确认站点可以访问 CDN；升级后请刷新一次浏览器缓存。
 
 ## 相比 Pinghsu 的更改
 

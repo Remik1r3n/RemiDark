@@ -5,7 +5,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) exit;
  * 主题版本。改动 CSS / JS 后请同步更新 index.php 的文件头注释和 README 的更新日志，
  * 该值同时作为静态资源的缓存 bust 参数，避免升级后浏览器继续使用旧缓存。
  */
-define('REMIDARK_VERSION', '2.0-beta3');
+define('REMIDARK_VERSION', '2.0-beta4');
 
 /** 生成带版本号的静态资源 URL。 */
 function remiThemeAsset($path): string
@@ -55,7 +55,7 @@ function themeConfig($form) {
         array('able' => _t('启用'),
             'disable' => _t('禁用'),
         ),
-        'disable', _t('启用文章目录 '), _t('在文章页右侧生成目录。仅在屏幕宽度大于 1000px 时显示。'));
+        'disable', _t('启用文章目录'), _t('在文章页右侧生成目录。仅在屏幕宽度大于 1200px 时显示。'));
     $form->addInput($tableOfContents);
 
     $useHighline = new Typecho_Widget_Helper_Form_Element_Radio('useHighline',
