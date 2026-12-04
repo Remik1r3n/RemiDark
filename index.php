@@ -4,7 +4,7 @@
  *
  * @package RemiDark Theme
  * @author Remik1r3n
- * @version 2.0-beta2
+ * @version 2.0-beta3
  * @link https://remiki.ren
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
@@ -40,7 +40,6 @@ $three = $this->options->postListSwitch === 'threeList';
                 <div class="onelist-item-info">
                     <h2 class="item-title"><a href="<?php echo remiEscape($this->permalink); ?>"><?php echo remiEscape($this->title); ?></a></h2>
                     <div class="item-meta"><time datetime="<?php $this->date('c'); ?>"> <?php $this->date('Y/m/d'); ?></time>, Categories: <?php $this->category(','); ?></div>
-                    <div class="item-meta-hr <?php echo $color; ?>"></div>
                     <div class="item-content"><p><?php $this->excerpt(150, '...'); ?></p></div>
                     <div class="item-readmore"><a href="<?php echo remiEscape($this->permalink); ?>"> Read → </a></div>
                 </div>

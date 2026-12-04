@@ -4,7 +4,7 @@ RemiDark 主题是基于 [Pinghsu](https://github.com/chakhsu/pinghsu) 的一款
 
 RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简约。同时，也做了很多反映我个人审美的更改。
 
-**当前版本**：`2.0-beta2`
+**当前版本**：`2.0-beta3`
 
 **注意**：本主题以*自用*为主，维护较少。
 
@@ -68,6 +68,10 @@ RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简�
 页脚徽章默认关闭。按 [Not By AI 使用条款](https://notbyai.fyi/license) 确认适用后，从 [官网](https://notbyai.fyi/) 下载徽章并上传到你的站点。在 Typecho 的主题外观设置中启用「显示 Not By AI 徽章」，并填写相对站点根目录的 SVG 或 PNG 路径，例如 `usr/uploads/not-by-ai.svg`。路径仅允许字母、数字、`_`、`-`、`.` 与 `/`，且不能包含 `..`。
 
 ## 更新日志
+
+### 2.0-beta3
+
+- 移除首页单栏文章卡片里那条由 `item-meta-hr` + 动态 `bg-*` 色块生成的彩色装饰线（DOM 与 CSS 一并删除，不留隐藏规则或死代码）。
 
 ### 2.0-beta2
 
