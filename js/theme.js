@@ -97,16 +97,15 @@
             if (!window.turnstile) return;
             try {
                 if (widgetId !== undefined) window.turnstile.remove(widgetId);
-                // 重渲染（回复移动表单 / bfcache 恢复）时重置 UI，避免旧状态
-                // （"已通过"文字 + enabled 按钮）与新 widget 的验证中态错位
+                // "加载中"只描述组件尚未就绪的阶段。重渲染（回复移动表单）
+                // 时先归零 UI，避免旧状态与新 widget 错位。
                 setStatus('验证码加载中…', '');
                 toggleSubmit(false);
-                widgetId = window.turnstile.render(captcha, {
+                const id = window.turnstile.render(captcha, {
                     sitekey: captcha.dataset.sitekey,
                     action: 'comment',
                     theme: 'dark',
                     callback: () => {
-                        // 验证通过：widget 自身已显示绿色勾，不需要多余文字
                         setStatus('', '');
                         toggleSubmit(true);
                     },
@@ -120,6 +119,10 @@
                         return true;
                     },
                 });
+                widgetId = id;
+                // render 成功即代表 widget 已可见，它自己就是状态提示，
+                // 不必再挂"加载中"文字。状态文字只留给加载失败/过期/错误。
+                if (id !== undefined && id !== null) setStatus('', '');
             } catch (error) {
                 widgetId = undefined;
                 setStatus('验证码渲染失败，请刷新页面', 'error');
@@ -134,15 +137,15 @@
         // 从 bfcache 恢复（如服务端错误页返回）时重置 widget，避免 token 已失效
         window.addEventListener('pageshow', (event) => {
             if (event.persisted && widgetId !== undefined && window.turnstile) {
-                // reset 前先重置 UI，避免短暂残留旧的"已通过"状态
-                setStatus('验证码加载中…', '');
+                // reset 是同步的，widget 立即可见：清掉旧提示、按钮回到未验证态
+                setStatus('', '');
                 toggleSubmit(false);
                 window.turnstile.reset(widgetId);
             }
         });
-        // api.js 加载失败兜底：10 秒后 widget 仍未渲染则提示
+        // api.js 加载失败 / onload 未触发兜底：只要 widget 没渲染出来就提示
         setTimeout(() => {
-            if (widgetId === undefined && !window.turnstile) {
+            if (widgetId === undefined) {
                 setStatus('验证码加载超时，请刷新页面重试', 'error');
             }
         }, 10000);

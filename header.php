@@ -26,11 +26,6 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
     <?php endif; ?>
 </head>
 <body>
-<!--[if lt IE 8]>
-<div class="browsehappy" role="dialog">
-    当前网页 <strong>不支持</strong> 你正在使用的浏览器. 为了正常的访问, 请 <a href="http://browsehappy.com/" target="_blank">升级你的浏览器</a>。
-</div>
-<![endif]-->
 <header id="header" class="header">
     <div class="navbar-container">
         <a href="<?php echo remiEscape($this->options->siteUrl); ?>" class="navbar-logo" id="site-title"><?php echo remiEscape($this->options->title); ?></a>
@@ -55,10 +50,11 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
                 <i class="icon-search" aria-hidden="true"></i>
             </button>
             <div class="site-search-panel" id="site-search-panel">
+                <p class="site-search-label">搜索本站 <span>Search</span></p>
                 <form class="site-search-form" method="get" action="<?php echo remiEscape($this->options->siteUrl); ?>" role="search">
                     <label class="sr-only" for="site-search-input">搜索关键词</label>
-                    <input type="search" id="site-search-input" name="s" placeholder="输入关键词搜索…" maxlength="50" autocomplete="off" required>
-                    <button type="submit">搜索</button>
+                    <input type="search" id="site-search-input" name="s" placeholder="输入关键词…" maxlength="50" autocomplete="off" required>
+                    <button type="submit" aria-label="搜索"><span aria-hidden="true">→</span></button>
                 </form>
             </div>
         </div>
