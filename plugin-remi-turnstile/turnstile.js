@@ -45,6 +45,8 @@
         if (!form) return;
 
         const container = widget.closest('.remi-turnstile');
+        const slot = widget.closest('.remi-turnstile-slot');
+        const feedback = slot.querySelector('.remi-turnstile-feedback');
         const response = container.querySelector('input[name="cf-turnstile-response"]');
         const status = container.querySelector('.remi-turnstile-status');
         const retry = container.querySelector('.remi-turnstile-retry');
@@ -60,7 +62,9 @@
         function update(message, state = '', canRetry = false) {
             status.textContent = message;
             status.dataset.kind = state;
+            slot.dataset.state = state;
             retry.hidden = !canRetry;
+            feedback.hidden = !message && !canRetry;
 
             if (hasToken() && !submitting) {
                 disabledByWidget.forEach((button) => { button.disabled = false; });
@@ -118,16 +122,18 @@
                 clearToken();
                 update(message, state, canRetry);
             };
-            invalidate('验证码加载中…', 'loading');
-            widget.hidden = false;
+            widget.hidden = true;
+            slot.dataset.size = slot.clientWidth < 300 ? 'compact' : 'normal';
+            invalidate('正在加载验证码…', 'loading');
 
             try {
                 api = await loadApi();
                 if (currentAttempt !== attempt || !widget.isConnected) return;
 
                 removeWidget();
-                const size = widget.clientWidth < 300 ? 'compact' : 'normal';
-                widget.dataset.size = size;
+                const size = slot.clientWidth < 300 ? 'compact' : 'normal';
+                slot.dataset.size = size;
+                widget.hidden = false;
                 widgetId = api.render(widget, {
                     sitekey: widget.dataset.sitekey,
                     action: widget.dataset.action,
@@ -137,6 +143,9 @@
                     'refresh-expired': 'auto',
                     'refresh-timeout': 'auto',
                     callback: handle(verify),
+                    'before-interactive-callback': handle(() => {
+                        if (status.dataset.kind === 'loading') update('');
+                    }),
                     'expired-callback': handle(() => invalidate('验证已过期，正在重新验证…', 'expired', true)),
                     'timeout-callback': handle(() => invalidate('验证超时，正在重新验证…', 'expired', true)),
                     'unsupported-callback': handle(() => invalidate('此浏览器无法完成验证，请换用其他浏览器。', 'error')),
@@ -146,9 +155,11 @@
                     }),
                 });
                 if (typeof widgetId !== 'string') throw new Error('Unable to render Turnstile');
-                if (status.dataset.kind === 'loading') update('');
             } catch {
-                if (currentAttempt === attempt) update('验证码加载失败，请重试。', 'error', true);
+                if (currentAttempt === attempt) {
+                    widget.hidden = true;
+                    update('验证码加载失败，请重试。', 'error', true);
+                }
             }
         }
 
@@ -163,6 +174,7 @@
             ++attempt;
             removeWidget();
             widget.hidden = true;
+            slot.dataset.size = slot.clientWidth < 300 ? 'compact' : 'normal';
             update('验证已通过。', 'verified');
         }
 

@@ -2,27 +2,107 @@
     margin: 12px 0 0;
 }
 
+.remi-turnstile-slot {
+    --remi-turnstile-width: 300px;
+    --remi-turnstile-height: 65px;
+}
+
+.remi-turnstile-slot[data-size="compact"] {
+    --remi-turnstile-width: 150px;
+    --remi-turnstile-height: 140px;
+}
+
 .remi-turnstile-widget {
     max-width: 100%;
-    min-height: 65px;
+    min-height: var(--remi-turnstile-height);
     overflow-x: auto;
+    line-height: 0;
 }
 
-.remi-turnstile-widget[data-size="compact"] {
-    min-height: 120px;
+.remi-turnstile-feedback {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    width: var(--remi-turnstile-width);
+    max-width: 100%;
+    min-height: var(--remi-turnstile-height);
+    align-content: center;
+    padding: 10px 12px;
+    border: 1px solid var(--line-strong, #888);
+    border-radius: var(--radius, 3px);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--text, inherit);
 }
 
-.remi-turnstile .remi-turnstile-status,
+.remi-turnstile-widget[hidden],
+.remi-turnstile-feedback[hidden] {
+    display: none;
+}
+
+/* 加载提示留在组件下层，等待官方组件接管显示。 */
+.remi-turnstile-slot[data-state="loading"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    isolation: isolate;
+}
+
+.remi-turnstile-slot[data-state="loading"] > .remi-turnstile-widget,
+.remi-turnstile-slot[data-state="loading"] > .remi-turnstile-feedback {
+    grid-area: 1 / 1;
+}
+
+.remi-turnstile-slot[data-state="loading"] > .remi-turnstile-widget {
+    z-index: 1;
+}
+
+.remi-turnstile-slot[data-state="loading"] > .remi-turnstile-feedback {
+    pointer-events: none;
+}
+
+/* 官方组件仍在运行时，额外的提示与重试按钮紧贴组件。 */
+.remi-turnstile-slot:not([data-state="loading"]) > .remi-turnstile-widget:not([hidden]) + .remi-turnstile-feedback {
+    width: auto;
+    min-height: 0;
+    margin-top: 4px;
+    padding: 0;
+    border: 0;
+    font-size: 12px;
+}
+
+.remi-turnstile-status[data-kind="loading"],
+.remi-turnstile-status[data-kind="verified"] {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.remi-turnstile-status[data-kind="loading"]::before {
+    content: "";
+    flex: 0 0 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: remi-turnstile-spin .8s linear infinite;
+}
+
+.remi-turnstile-status[data-kind="verified"]::before {
+    content: "";
+    flex: 0 0 6px;
+    height: 11px;
+    border: solid #47976a;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
 .remi-turnstile .remi-turnstile-notice {
-    margin: 8px 0 0;
+    margin: 4px 0 0;
     font-size: 12px;
     line-height: 1.4;
     color: var(--text-muted, inherit);
-}
-
-.remi-turnstile .remi-turnstile-status:empty {
-    position: absolute;
-    margin: 0;
 }
 
 .remi-turnstile .remi-turnstile-status[data-kind="expired"] {
@@ -34,7 +114,6 @@
 }
 
 .remi-turnstile-retry:not([hidden]) {
-    margin-top: 6px;
     padding: 4px 8px;
     border: 1px solid currentColor;
     border-radius: 3px;
@@ -43,4 +122,14 @@
     cursor: pointer;
     font: inherit;
     font-size: 12px;
+}
+
+@keyframes remi-turnstile-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .remi-turnstile-status[data-kind="loading"]::before {
+        animation: none;
+    }
 }

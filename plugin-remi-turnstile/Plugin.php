@@ -23,7 +23,7 @@ if (!defined('__TYPECHO_ROOT_DIR__')) {
  *
  * @package Remi Turnstile
  * @author Remik1r3n
- * @version 1.0.1
+ * @version 1.0.3
  * @since 1.2.0
  * @link https://github.com/Remik1r3n/RemiDark
  */
@@ -31,7 +31,7 @@ class Plugin implements PluginInterface
 {
     private const NAME = 'RemiTurnstile';
     private const ACTION = 'comment';
-    private const VERSION = '1.0.1';
+    private const VERSION = '1.0.3';
 
     public static function activate()
     {
@@ -106,13 +106,17 @@ class Plugin implements PluginInterface
         ?>
         <div class="remi-turnstile">
             <input type="hidden" name="cf-turnstile-response" value="">
-            <div class="remi-turnstile-widget" data-remi-turnstile
-                data-sitekey="<?php echo self::escape(trim((string) $config->siteKey)); ?>"
-                data-action="<?php echo self::ACTION; ?>"
-                data-theme="<?php echo self::escape($theme); ?>"></div>
-            <p class="remi-turnstile-status" role="status" aria-live="polite"></p>
-            <button class="remi-turnstile-retry" type="button" hidden><?php _e('重新验证'); ?></button>
-            <noscript><p class="remi-turnstile-status"><?php _e('请启用 JavaScript 后完成人机验证。'); ?></p></noscript>
+            <div class="remi-turnstile-slot">
+                <div class="remi-turnstile-widget" data-remi-turnstile hidden
+                    data-sitekey="<?php echo self::escape(trim((string) $config->siteKey)); ?>"
+                    data-action="<?php echo self::ACTION; ?>"
+                    data-theme="<?php echo self::escape($theme); ?>"></div>
+                <div class="remi-turnstile-feedback" hidden>
+                    <div class="remi-turnstile-status" role="status" aria-live="polite"></div>
+                    <button class="remi-turnstile-retry" type="button" hidden><?php _e('重新验证'); ?></button>
+                </div>
+                <noscript><div class="remi-turnstile-feedback"><?php _e('请启用 JavaScript 后完成人机验证。'); ?></div></noscript>
+            </div>
             <p class="remi-turnstile-notice"><?php _e('本站评论受 Cloudflare Turnstile 人机验证保护。'); ?></p>
         </div>
         <?php
