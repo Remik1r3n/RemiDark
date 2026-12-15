@@ -4,7 +4,7 @@ RemiDark 主题是基于 [Pinghsu](https://github.com/chakhsu/pinghsu) 的一款
 
 RemiDark 主题希望做到极致的简约——最好比 Pinghsu 再更加简约。同时，也做了很多反映我个人审美的更改。
 
-**当前版本**：`2.0-beta5`
+**当前版本**：`2.0-beta6`
 
 **注意**：本主题以*自用*为主，维护较少。
 

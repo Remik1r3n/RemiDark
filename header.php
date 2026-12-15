@@ -2,6 +2,27 @@
 $favicon = remiWebUrl($this->options->favicon, true);
 $search = remiWebUrl($this->options->searchPage, true);
 $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
+$navPages = [];
+$searchLink = null;
+while ($pages->next()) {
+    $url = remiWebUrl($pages->permalink, true);
+    $isSearchLink = $search !== ''
+        ? rtrim($search, '/') === rtrim($url, '/')
+        : $pages->template === 'page-search.php' && empty($pages->password);
+    if ($isSearchLink && $searchLink === null) {
+        $searchLink = [
+            'url' => $url,
+            'title' => $pages->title,
+            'current' => $this->is('page', $pages->slug),
+        ];
+        continue;
+    }
+    $navPages[] = [
+        'url' => $url,
+        'title' => $pages->title,
+        'current' => $this->is('page', $pages->slug),
+    ];
+}
 ?>
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -29,22 +50,23 @@ $this->widget('Widget_Contents_Page_List@remiNav')->to($pages);
 <header id="header" class="header">
     <div class="navbar-container">
         <a href="<?php echo remiEscape($this->options->siteUrl); ?>" class="navbar-logo" id="site-title"><?php echo remiEscape($this->options->title); ?></a>
-        <nav class="site-menu">
-            <?php $hasSearchLink = false; ?>
-            <?php while ($pages->next()): ?>
-                <?php
-                $url = remiWebUrl($pages->permalink, true);
-                $isSearchLink = $search !== ''
-                    ? rtrim($search, '/') === rtrim($url, '/')
-                    : $pages->template === 'page-search.php' && empty($pages->password);
-                $hasSearchLink = $hasSearchLink || $isSearchLink;
-                ?>
-                <a href="<?php echo remiEscape($url); ?>"<?php if ($this->is('page', $pages->slug)): ?> aria-current="page"<?php endif; ?><?php if ($isSearchLink): ?> class="site-search-link" aria-label="<?php echo remiEscape($pages->title); ?>"<?php endif; ?>><?php if ($isSearchLink): ?><i class="icon-search" aria-hidden="true"></i><?php else: echo remiEscape($pages->title); endif; ?></a>
-            <?php endwhile; ?>
-        </nav>
-        <?php if (!$hasSearchLink && $search !== ''): ?>
+        <?php if (!empty($navPages)): ?>
+        <div class="site-nav" data-remi-nav>
+            <button type="button" class="site-menu-toggle" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-menu">
+                <i class="icon-menu" aria-hidden="true"></i>
+            </button>
+            <nav class="site-menu" id="site-menu" aria-label="主导航">
+                <?php foreach ($navPages as $navPage): ?>
+                <a href="<?php echo remiEscape($navPage['url']); ?>"<?php if ($navPage['current']): ?> aria-current="page"<?php endif; ?>><?php echo remiEscape($navPage['title']); ?></a>
+                <?php endforeach; ?>
+            </nav>
+        </div>
+        <?php endif; ?>
+        <?php if ($searchLink !== null): ?>
+        <a href="<?php echo remiEscape($searchLink['url']); ?>" class="site-search-link"<?php if ($searchLink['current']): ?> aria-current="page"<?php endif; ?> aria-label="<?php echo remiEscape($searchLink['title']); ?>"><i class="icon-search" aria-hidden="true"></i></a>
+        <?php elseif ($search !== ''): ?>
         <a href="<?php echo remiEscape($search); ?>" class="site-search-link" aria-label="搜索"><i class="icon-search" aria-hidden="true"></i></a>
-        <?php elseif (!$hasSearchLink): ?>
+        <?php else: ?>
         <div class="site-search" data-remi-search>
             <button type="button" class="site-search-toggle" aria-label="打开搜索" aria-expanded="false" aria-controls="site-search-panel">
                 <i class="icon-search" aria-hidden="true"></i>

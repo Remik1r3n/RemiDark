@@ -1,6 +1,9 @@
 (() => {
     'use strict';
 
+    let closeSearch = null;
+    let closeNav = null;
+
     // 全站搜索面板（未配置独立搜索页时）：click 切换，桌面/移动端统一
     const searchRoot = document.querySelector('[data-remi-search]');
     if (searchRoot) {
@@ -10,6 +13,7 @@
         const isOpen = () => searchRoot.classList.contains('is-open');
         const setOpen = (open, restoreFocus) => {
             if (isOpen() === open) return;
+            if (open && closeNav) closeNav(false);
             searchRoot.classList.toggle('is-open', open);
             toggle.setAttribute('aria-expanded', String(open));
             toggle.setAttribute('aria-label', open ? '关闭搜索' : '打开搜索');
@@ -23,6 +27,7 @@
                 toggle.focus();
             }
         };
+        closeSearch = (restoreFocus) => setOpen(false, restoreFocus);
         toggle.addEventListener('click', () => setOpen(!isOpen(), true));
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && isOpen()) setOpen(false, true);
@@ -34,6 +39,47 @@
         document.addEventListener('focusin', (event) => {
             if (isOpen() && !searchRoot.contains(event.target)) setOpen(false, false);
         });
+    }
+
+    // 移动端导航菜单（<= 640px）：click 切换，与搜索面板互斥
+    const navRoot = document.querySelector('[data-remi-nav]');
+    if (navRoot) {
+        const toggle = navRoot.querySelector('.site-menu-toggle');
+        const menu = navRoot.querySelector('.site-menu');
+        const isOpen = () => navRoot.classList.contains('is-open');
+        const setOpen = (open, restoreFocus) => {
+            if (isOpen() === open) return;
+            if (open && closeSearch) closeSearch(false);
+            navRoot.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+            if (!open && restoreFocus) {
+                toggle.focus();
+            }
+        };
+        closeNav = (restoreFocus) => setOpen(false, restoreFocus);
+        toggle.addEventListener('click', () => setOpen(!isOpen(), true));
+        menu.addEventListener('click', (event) => {
+            if (event.target.closest('a')) setOpen(false, false);
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isOpen()) setOpen(false, true);
+        });
+        document.addEventListener('pointerdown', (event) => {
+            if (isOpen() && !navRoot.contains(event.target)) setOpen(false, false);
+        });
+        document.addEventListener('focusin', (event) => {
+            if (isOpen() && !navRoot.contains(event.target)) setOpen(false, false);
+        });
+        const mobileQuery = window.matchMedia('(max-width: 640px)');
+        const onViewportChange = (event) => {
+            if (!event.matches && isOpen()) setOpen(false, false);
+        };
+        if (mobileQuery.addEventListener) {
+            mobileQuery.addEventListener('change', onViewportChange);
+        } else if (mobileQuery.addListener) {
+            mobileQuery.addListener(onViewportChange);
+        }
     }
 
     if (window.hljs) {
